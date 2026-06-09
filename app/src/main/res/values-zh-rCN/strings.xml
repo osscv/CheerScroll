@@ -1,0 +1,165 @@
+<resources>
+    <!-- Header / overlay -->
+    <string name="hint_tap_hide">点按标语即可隐藏</string>
+    <string name="act_bright">☀ 高亮</string>
+    <string name="act_dim">☀ 正常</string>
+    <string name="act_lock">🔒 锁定</string>
+    <string name="act_done">完成</string>
+    <string name="edit_pill">✎  编辑</string>
+    <string name="lock_hint">🔒  长按解锁</string>
+
+    <!-- Tabs -->
+    <string name="tab_text">文字</string>
+    <string name="tab_style">样式</string>
+    <string name="tab_background">背景</string>
+    <string name="tab_motion">动态</string>
+
+    <!-- Text tab -->
+    <string name="lbl_sign_text">标语文字</string>
+    <string name="lbl_font">字体</string>
+    <string name="lbl_text_style">花式样式</string>
+    <string name="tgl_3d">3D 立体</string>
+    <string name="tgl_wavy">波浪</string>
+    <string name="tgl_outline_dots">点状描边</string>
+    <string name="lbl_size">大小</string>
+    <string name="lbl_letter_spacing">字间距</string>
+    <string name="lbl_alignment">对齐</string>
+    <string name="tgl_bold">加粗</string>
+    <string name="tgl_caps">全部大写</string>
+    <string name="act_import_font">＋ 导入字体</string>
+    <string name="hint_font_delete">长按已导入的字体可删除</string>
+    <string name="font_load_failed">无法加载该字体文件</string>
+
+    <string name="lbl_alt">自动切换文字</string>
+    <string name="hint_alt">第二句（一唱一和）</string>
+    <string name="tgl_alternate">交替显示</string>
+    <string name="lbl_panel">拼接横幅 — 手机数量</string>
+    <string name="lbl_panel_index">本机显示第几块</string>
+    <string name="tgl_sheen">流光扫过</string>
+    <string name="tgl_beat">打拍脉动</string>
+    <string name="beat_note">然后跟着音乐节奏点按标语。</string>
+
+    <string name="lbl_flow">粒子流向</string>
+    <string name="pdir_default">默认</string>
+    <string name="pdir_out">💥 爆开</string>
+    <string name="pdir_in">汇聚</string>
+    <string name="pdir_mixed">混合</string>
+    <string name="pdir_swirl">🌀 漩涡</string>
+
+    <string name="font_sans">黑体</string>
+    <string name="font_condensed">窄体</string>
+    <string name="font_serif">衬线</string>
+    <string name="font_mono">等宽</string>
+    <string name="font_rounded">圆体</string>
+    <string name="font_hand">手写</string>
+    <string name="font_custom">自定义</string>
+
+    <string name="align_start">左对齐</string>
+    <string name="align_center">居中</string>
+    <string name="align_end">右对齐</string>
+
+    <!-- Style tab -->
+    <string name="lbl_fill">填充</string>
+    <string name="fill_solid">纯色</string>
+    <string name="fill_gradient">渐变</string>
+    <string name="fill_rainbow">彩虹</string>
+    <string name="fill_chrome">金属</string>
+    <string name="fill_fire">火焰</string>
+    <string name="tgl_pulse">呼吸脉动</string>
+    <string name="tgl_trails">彗星拖尾</string>
+    <string name="lbl_grad_dir">渐变方向</string>
+    <string name="grad_vertical">垂直</string>
+    <string name="grad_horizontal">水平</string>
+    <string name="grad_diagonal">对角</string>
+    <string name="lbl_text_color">文字颜色</string>
+    <string name="lbl_color1">颜色 1</string>
+    <string name="lbl_color2">颜色 2</string>
+    <string name="tgl_glow">霓虹光晕</string>
+    <string name="lbl_glow">光晕强度</string>
+    <string name="tgl_outline">描边</string>
+    <string name="lbl_outline_color">描边颜色</string>
+    <string name="lbl_outline_width">描边宽度</string>
+    <string name="lbl_custom_color">自定义</string>
+
+    <!-- Background tab -->
+    <string name="lbl_background">背景</string>
+    <string name="bg_solid">纯色</string>
+    <string name="bg_gradient">渐变</string>
+    <string name="lbl_color">颜色</string>
+
+    <!-- Motion tab -->
+    <string name="lbl_motion">动态</string>
+    <string name="motion_static">静止</string>
+    <string name="motion_scroll">滚动</string>
+    <string name="motion_bounce">弹跳</string>
+    <string name="lbl_speed">速度</string>
+    <string name="lbl_direction">方向</string>
+    <string name="dir_left">◀ 向左</string>
+    <string name="dir_right">向右 ▶</string>
+    <string name="tgl_flash">闪烁 / 脉冲</string>
+    <string name="flash_note">柔和脉冲，而非频闪（对光敏感者安全）。</string>
+
+    <!-- Background animation -->
+    <string name="bg_rainbow">彩虹</string>
+    <string name="bg_disco">迪斯科</string>
+    <string name="bg_pulse">脉冲</string>
+    <string name="lbl_bg_speed">动画速度</string>
+
+    <!-- Effects tab -->
+    <string name="tab_effects">特效</string>
+    <string name="lbl_effect">特效</string>
+    <string name="fx_none">无</string>
+    <string name="fx_emoji_rain">表情雨</string>
+    <string name="fx_emoji_float">上升</string>
+    <string name="fx_confetti">彩纸</string>
+    <string name="fx_snow">下雪</string>
+    <string name="fx_fireworks">烟花</string>
+    <string name="lbl_emoji">表情（点按组合）</string>
+    <string name="lbl_amount">数量</string>
+    <string name="lbl_layer">层次</string>
+    <string name="layer_front">在文字前</string>
+    <string name="layer_behind">在文字后</string>
+    <string name="layer_both">两者</string>
+
+    <!-- Saved / Share tab -->
+    <string name="tab_saved">收藏</string>
+    <string name="lbl_save_template">将当前样式保存为模板</string>
+    <string name="hint_template_name">模板名称</string>
+    <string name="act_save">保存</string>
+    <string name="lbl_my_templates">我的模板</string>
+    <string name="no_templates">还没有保存的样式</string>
+    <string name="act_apply">应用</string>
+    <string name="act_delete">删除</string>
+    <string name="lbl_share">分享 / 导出</string>
+    <string name="act_share">分享代码</string>
+    <string name="act_copy">复制</string>
+    <string name="lbl_import">导入代码</string>
+    <string name="hint_paste_code">粘贴 CheerScroll 代码</string>
+    <string name="act_import">导入</string>
+    <string name="share_subject">我的 CheerScroll 标语</string>
+    <string name="toast_copied">已复制到剪贴板</string>
+    <string name="toast_saved">模板已保存</string>
+    <string name="toast_imported">已导入样式</string>
+    <string name="toast_import_failed">无效的 CheerScroll 代码</string>
+
+    <!-- Highlight / render style / orientation -->
+    <string name="lbl_highlight">强调某个词</string>
+    <string name="hint_highlight">要强调的词（例如名字）</string>
+    <string name="lbl_highlight_color">强调颜色</string>
+    <string name="tgl_highlight_glow">强调词额外光晕</string>
+    <string name="tgl_highlight_dwell">滚动时在中间停留</string>
+    <string name="tgl_led">LED 点阵</string>
+    <string name="tgl_color_cycle">颜色循环</string>
+    <string name="tgl_mirror">镜像（翻转）</string>
+    <string name="dir_up">▲ 向上</string>
+    <string name="dir_down">向下 ▼</string>
+    <string name="lbl_orientation">标语方向</string>
+    <string name="orient_landscape">横向</string>
+    <string name="orient_portrait">竖向</string>
+    <string name="orient_auto">自动</string>
+
+    <!-- Footer -->
+    <string name="lbl_language">语言</string>
+    <string name="lang_system">系统</string>
+    <string name="made_by">CheerScroll 由 DKLY 制作</string>
+</resources>

@@ -1,0 +1,167 @@
+<resources>
+    <string name="app_name">CheerScroll</string>
+
+    <!-- Header / overlay -->
+    <string name="hint_tap_hide">tap the sign to hide</string>
+    <string name="act_bright">☀ Bright</string>
+    <string name="act_dim">☀ Dim</string>
+    <string name="act_lock">🔒 Lock</string>
+    <string name="act_done">Done</string>
+    <string name="edit_pill">✎  Edit</string>
+    <string name="lock_hint">🔒  long-press to unlock</string>
+
+    <!-- Tabs -->
+    <string name="tab_text">Text</string>
+    <string name="tab_style">Style</string>
+    <string name="tab_background">Background</string>
+    <string name="tab_motion">Motion</string>
+
+    <!-- Text tab -->
+    <string name="lbl_sign_text">Sign text</string>
+    <string name="lbl_font">Font</string>
+    <string name="lbl_text_style">Fancy style</string>
+    <string name="tgl_3d">3D emblem</string>
+    <string name="tgl_wavy">Wavy</string>
+    <string name="tgl_outline_dots">Dotted outline</string>
+    <string name="lbl_size">Size</string>
+    <string name="lbl_letter_spacing">Letter spacing</string>
+    <string name="lbl_alignment">Alignment</string>
+    <string name="tgl_bold">Bold</string>
+    <string name="tgl_caps">ALL CAPS</string>
+    <string name="act_import_font">＋ Import font</string>
+    <string name="hint_font_delete">Long-press an imported font to remove it</string>
+    <string name="font_load_failed">Couldn\'t load that font file</string>
+
+    <string name="lbl_alt">Auto-swap message</string>
+    <string name="hint_alt">Second message (call &amp; response)</string>
+    <string name="tgl_alternate">Alternate the two</string>
+    <string name="lbl_panel">Group banner — number of phones</string>
+    <string name="lbl_panel_index">This phone shows panel</string>
+    <string name="tgl_sheen">Sheen sweep</string>
+    <string name="tgl_beat">Tap-the-beat pump</string>
+    <string name="beat_note">Then tap the sign in time with the music.</string>
+
+    <string name="lbl_flow">Particle flow</string>
+    <string name="pdir_default">Default</string>
+    <string name="pdir_out">💥 Explode</string>
+    <string name="pdir_in">Implode</string>
+    <string name="pdir_mixed">Mixed</string>
+    <string name="pdir_swirl">🌀 Swirl</string>
+
+    <string name="font_sans">Sans</string>
+    <string name="font_condensed">Condensed</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Mono</string>
+    <string name="font_rounded">Rounded</string>
+    <string name="font_hand">Script</string>
+    <string name="font_custom">Custom</string>
+
+    <string name="align_start">Left</string>
+    <string name="align_center">Center</string>
+    <string name="align_end">Right</string>
+
+    <!-- Style tab -->
+    <string name="lbl_fill">Fill</string>
+    <string name="fill_solid">Solid</string>
+    <string name="fill_gradient">Gradient</string>
+    <string name="fill_rainbow">Rainbow</string>
+    <string name="fill_chrome">Chrome</string>
+    <string name="fill_fire">Fire</string>
+    <string name="tgl_pulse">Breathing pulse</string>
+    <string name="tgl_trails">Comet trails</string>
+    <string name="lbl_grad_dir">Gradient direction</string>
+    <string name="grad_vertical">Vertical</string>
+    <string name="grad_horizontal">Horizontal</string>
+    <string name="grad_diagonal">Diagonal</string>
+    <string name="lbl_text_color">Text color</string>
+    <string name="lbl_color1">Color 1</string>
+    <string name="lbl_color2">Color 2</string>
+    <string name="tgl_glow">Neon glow</string>
+    <string name="lbl_glow">Glow strength</string>
+    <string name="tgl_outline">Outline</string>
+    <string name="lbl_outline_color">Outline color</string>
+    <string name="lbl_outline_width">Outline width</string>
+    <string name="lbl_custom_color">Custom</string>
+
+    <!-- Background tab -->
+    <string name="lbl_background">Background</string>
+    <string name="bg_solid">Solid</string>
+    <string name="bg_gradient">Gradient</string>
+    <string name="lbl_color">Color</string>
+
+    <!-- Motion tab -->
+    <string name="lbl_motion">Motion</string>
+    <string name="motion_static">Static</string>
+    <string name="motion_scroll">Scroll</string>
+    <string name="motion_bounce">Bounce</string>
+    <string name="lbl_speed">Speed</string>
+    <string name="lbl_direction">Direction</string>
+    <string name="dir_left">◀ Left</string>
+    <string name="dir_right">Right ▶</string>
+    <string name="tgl_flash">Flash / pulse</string>
+    <string name="flash_note">A gentle pulse, not a strobe (safe for photosensitivity).</string>
+
+    <!-- Background animation -->
+    <string name="bg_rainbow">Rainbow</string>
+    <string name="bg_disco">Disco</string>
+    <string name="bg_pulse">Pulse</string>
+    <string name="lbl_bg_speed">Animation speed</string>
+
+    <!-- Effects tab -->
+    <string name="tab_effects">Effects</string>
+    <string name="lbl_effect">Effect</string>
+    <string name="fx_none">None</string>
+    <string name="fx_emoji_rain">Emoji rain</string>
+    <string name="fx_emoji_float">Rising</string>
+    <string name="fx_confetti">Confetti</string>
+    <string name="fx_snow">Snow</string>
+    <string name="fx_fireworks">Fireworks</string>
+    <string name="lbl_emoji">Emoji (tap to mix)</string>
+    <string name="lbl_amount">Amount</string>
+    <string name="lbl_layer">Layer</string>
+    <string name="layer_front">In front</string>
+    <string name="layer_behind">Behind</string>
+    <string name="layer_both">Both</string>
+
+    <!-- Saved / Share tab -->
+    <string name="tab_saved">Saved</string>
+    <string name="lbl_save_template">Save current as template</string>
+    <string name="hint_template_name">Template name</string>
+    <string name="act_save">Save</string>
+    <string name="lbl_my_templates">My templates</string>
+    <string name="no_templates">No saved styles yet</string>
+    <string name="act_apply">Apply</string>
+    <string name="act_delete">Delete</string>
+    <string name="lbl_share">Share / Export</string>
+    <string name="act_share">Share code</string>
+    <string name="act_copy">Copy</string>
+    <string name="lbl_import">Import a code</string>
+    <string name="hint_paste_code">Paste a CheerScroll code</string>
+    <string name="act_import">Import</string>
+    <string name="share_subject">My CheerScroll sign</string>
+    <string name="toast_copied">Copied to clipboard</string>
+    <string name="toast_saved">Template saved</string>
+    <string name="toast_imported">Style imported</string>
+    <string name="toast_import_failed">Invalid CheerScroll code</string>
+
+    <!-- Highlight / render style / orientation -->
+    <string name="lbl_highlight">Highlight a word</string>
+    <string name="hint_highlight">Word to emphasize (e.g. a name)</string>
+    <string name="lbl_highlight_color">Highlight color</string>
+    <string name="tgl_highlight_glow">Extra glow on highlight</string>
+    <string name="tgl_highlight_dwell">Linger at center while scrolling</string>
+    <string name="tgl_led">LED dot-matrix</string>
+    <string name="tgl_color_cycle">Color cycle</string>
+    <string name="tgl_mirror">Mirror (flip)</string>
+    <string name="dir_up">▲ Up</string>
+    <string name="dir_down">Down ▼</string>
+    <string name="lbl_orientation">Sign orientation</string>
+    <string name="orient_landscape">Landscape</string>
+    <string name="orient_portrait">Portrait</string>
+    <string name="orient_auto">Auto</string>
+
+    <!-- Footer -->
+    <string name="lbl_language">Language</string>
+    <string name="lang_system">System</string>
+    <string name="made_by">CheerScroll by DKLY</string>
+</resources>
