@@ -51,6 +51,7 @@ supaya orang ramai yang berasak tidak boleh merosakkannya (tekan lama untuk buka
 - Tebal, HURUF BESAR, jarak huruf, penjajaran, berbilang baris.
 - **Serlahkan perkataan** — beri nama atau frasa **warna + sinar tambahan** tersendiri, dan
   buat ia **berhenti di tengah** semasa menatal. (Ya: *"Happy Birthday, **Kai Hui**!"* 🎂)
+- Teks **menegak / bertindan** untuk lencana nama potret, serta **pelekat emoji di sudut**.
 - Tulis dalam **apa-apa bahasa** — Bahasa Melayu, English, 中文, العربية… dan masukkan
   **apa-apa emoji** terus dari papan kekunci anda.
 
@@ -79,6 +80,7 @@ supaya orang ramai yang berasak tidak boleh merosakkannya (tekan lama untuk buka
 - **Panggil & Sahut** — dua mesej bertukar automatik ("ARE YOU READY?" ↔ "LET'S GO!").
 - **Dek Senarai Lagu** — leret kiri/kanan pada papan tanda untuk menukar templat tersimpan secara langsung.
 - **Sapuan kilau** — satu jalur cahaya berkilat meluncur merentasi teks.
+- **Muzik latar** — ulang trek audio anda sendiri di belakang papan tanda (jeda bersama apl).
 
 **Simpan & kongsi**
 - **Templat** satu ketik (Stadium, Neon Night, Pride, LED Board, Birthday, 红包雨, Disco, Super
@@ -117,7 +119,7 @@ lukisan — penatalan lancar tanpa gubahan semula setiap bingkai.
 
 ## 🗺 Peta jalan
 
-Muzik latar · hiasan pelekat neon · glif menegak yang diputar · lebih banyak templat.
+Coretan vektor neon · pemisah marquee · simpan ke GIF · warna per-huruf · widget.
 
 ---
 

@@ -38,6 +38,10 @@
     <string name="tgl_sheen">Sapuan kilau</string>
     <string name="tgl_beat">Denyut ikut rentak</string>
     <string name="beat_note">Kemudian ketik papan tanda mengikut rentak muzik.</string>
+    <string name="lbl_music">Muzik latar</string>
+    <string name="act_pick_music">Pilih muzik</string>
+    <string name="act_change_music">Tukar lagu</string>
+    <string name="act_remove">Buang</string>
 
     <string name="lbl_flow">Aliran zarah</string>
     <string name="pdir_default">Lalai</string>
@@ -57,6 +61,8 @@
     <string name="align_start">Kiri</string>
     <string name="align_center">Tengah</string>
     <string name="align_end">Kanan</string>
+    <string name="tgl_vertical">Menegak (bertindan)</string>
+    <string name="tgl_decor">Pelekat sudut</string>
 
     <!-- Style tab -->
     <string name="lbl_fill">Isian</string>

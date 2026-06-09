@@ -85,6 +85,27 @@ private fun baseConfigure(paint: Paint, cfg: SignConfig, sizePx: Float, custom: 
     paint.isAntiAlias = true
 }
 
+/** Stack [text] vertically: one grapheme per line, top to bottom (a vertical banner). */
+private fun stackVertical(text: String): String {
+    val bi = BreakIterator.getCharacterInstance()
+    bi.setText(text)
+    val sb = StringBuilder()
+    var start = bi.first()
+    var end = bi.next()
+    var first = true
+    while (end != BreakIterator.DONE) {
+        val g = text.substring(start, end)
+        if (g != "\n") {
+            if (!first) sb.append('\n')
+            sb.append(g)
+            first = false
+        }
+        start = end
+        end = bi.next()
+    }
+    return sb.toString()
+}
+
 /** Return panel [index] of [count] — [text] split into contiguous grapheme-equal chunks. */
 private fun panelSlice(text: String, count: Int, index: Int): String {
     if (count <= 1) return text
@@ -96,10 +117,10 @@ private fun panelSlice(text: String, count: Int, index: Int): String {
     while (b != BreakIterator.DONE) { bounds.add(b); b = bi.next() }
     val total = bounds.size - 1
     if (total <= 0) return text
-    val per = total.toFloat() / count
+    // Exact integer partition so the last panel always reaches the end (no float rounding drop).
     val i = index.coerceIn(0, count - 1)
-    val start = (i * per).toInt().coerceIn(0, total)
-    val end = ((i + 1) * per).toInt().coerceIn(start, total)
+    val start = (i.toLong() * total / count).toInt()
+    val end = ((i + 1).toLong() * total / count).toInt()
     return text.substring(bounds[start], bounds[end])
 }
 
@@ -138,7 +159,8 @@ fun buildStamp(
     val source = panelSlice(cfg.text, cfg.panelCount, cfg.panelIndex)
     val cased = if (cfg.allCaps) source.uppercase(Locale.ROOT) else source
     val useStyle = cfg.textStyle != TextStyleFx.NORMAL && StylishText.isSupported(cfg.textStyle)
-    val lines = (if (useStyle) StylishText.apply(cased, cfg.textStyle) else cased).split('\n')
+    val styled = if (useStyle) StylishText.apply(cased, cfg.textStyle) else cased
+    val lines = (if (cfg.verticalText) stackVertical(styled) else styled).split('\n')
     if (lines.all { it.isBlank() }) return null
     val hlCased = if (cfg.allCaps) cfg.highlight.uppercase(Locale.ROOT) else cfg.highlight
     val hl = if (useStyle) StylishText.apply(hlCased, cfg.textStyle) else hlCased

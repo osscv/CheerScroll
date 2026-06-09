@@ -106,6 +106,11 @@ fun ControlsPanel(
     onShare: () -> Unit,
     onCopy: () -> Unit,
     onImport: (String) -> Unit,
+    musicSet: Boolean,
+    musicOn: Boolean,
+    onPickMusic: () -> Unit,
+    onToggleMusic: (Boolean) -> Unit,
+    onRemoveMusic: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var tab by remember { mutableStateOf(Tab.TEXT) }
@@ -192,7 +197,7 @@ fun ControlsPanel(
                         Tab.STYLE -> StyleTab(config, onConfig)
                         Tab.BACKGROUND -> BackgroundTab(config, onConfig)
                         Tab.EFFECTS -> EffectsTab(config, onConfig)
-                        Tab.MOTION -> MotionTab(config, onConfig)
+                        Tab.MOTION -> MotionTab(config, onConfig, musicSet, musicOn, onPickMusic, onToggleMusic, onRemoveMusic)
                         Tab.SAVED -> SavedTab(config, onConfig, templates, onSaveTemplate, onDeleteTemplate, onShare, onCopy, onImport)
                     }
                     Spacer(Modifier.height(8.dp))
@@ -284,6 +289,7 @@ private fun TextTab(
         ),
         config.textAlign,
     ) { onConfig(config.copy(textAlign = it)) }
+    ToggleRow(stringResource(R.string.tgl_vertical), config.verticalText) { onConfig(config.copy(verticalText = it)) }
     LabeledSlider(stringResource(R.string.lbl_size), config.sizeFraction, 0f..1f) {
         onConfig(config.copy(sizeFraction = it))
     }
@@ -330,6 +336,12 @@ private fun TextTab(
         OptionChips((0 until config.panelCount).map { it to (it + 1).toString() }, config.panelIndex) {
             onConfig(config.copy(panelIndex = it))
         }
+    }
+
+    HorizontalDivider(color = Color(0xFF2A2A30))
+    ToggleRow(stringResource(R.string.tgl_decor), config.decor) { onConfig(config.copy(decor = it)) }
+    if (config.decor) {
+        EmojiPicker(config.decorEmoji) { onConfig(config.copy(decorEmoji = it)) }
     }
 }
 
@@ -584,7 +596,15 @@ private fun SavedTab(
 }
 
 @Composable
-private fun MotionTab(config: SignConfig, onConfig: (SignConfig) -> Unit) {
+private fun MotionTab(
+    config: SignConfig,
+    onConfig: (SignConfig) -> Unit,
+    musicSet: Boolean,
+    musicOn: Boolean,
+    onPickMusic: () -> Unit,
+    onToggleMusic: (Boolean) -> Unit,
+    onRemoveMusic: () -> Unit,
+) {
     SectionLabel(stringResource(R.string.lbl_motion))
     OptionChips(
         listOf(
@@ -627,6 +647,18 @@ private fun MotionTab(config: SignConfig, onConfig: (SignConfig) -> Unit) {
     Text(stringResource(R.string.flash_note), fontSize = 12.sp, color = Color(0xFF9E9E9E))
     ToggleRow(stringResource(R.string.tgl_beat), config.beat) { onConfig(config.copy(beat = it)) }
     Text(stringResource(R.string.beat_note), fontSize = 12.sp, color = Color(0xFF9E9E9E))
+
+    HorizontalDivider(color = Color(0xFF2A2A30))
+    SectionLabel(stringResource(R.string.lbl_music))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = onPickMusic) {
+            Text(stringResource(if (musicSet) R.string.act_change_music else R.string.act_pick_music))
+        }
+        if (musicSet) {
+            Switch(checked = musicOn, onCheckedChange = onToggleMusic)
+            TextButton(onClick = onRemoveMusic) { Text(stringResource(R.string.act_remove)) }
+        }
+    }
 }
 
 @Composable

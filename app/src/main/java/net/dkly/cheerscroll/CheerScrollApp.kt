@@ -96,6 +96,36 @@ fun CheerScrollApp() {
         }
     }
 
+    // Background music (looped), lifecycle-aware and heavily guarded.
+    val music = remember(context) { MusicController(context) }
+    var musicUri by remember { mutableStateOf(MusicStore.uri(context)) }
+    var musicOn by remember { mutableStateOf(MusicStore.enabled(context)) }
+    val musicPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            runCatching {
+                context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            musicUri = uri.toString(); MusicStore.setUri(context, musicUri)
+            musicOn = true; MusicStore.setEnabled(context, true)
+        }
+    }
+    LaunchedEffect(musicOn, musicUri) {
+        val u = musicUri
+        if (musicOn && u != null) music.start(u) else music.stop()
+    }
+    DisposableEffect(activity) {
+        val owner = activity
+        val obs = LifecycleEventObserver { _, e ->
+            when (e) {
+                Lifecycle.Event.ON_PAUSE -> music.pause()
+                Lifecycle.Event.ON_RESUME -> music.resume()
+                else -> {}
+            }
+        }
+        owner?.lifecycle?.addObserver(obs)
+        onDispose { owner?.lifecycle?.removeObserver(obs); music.stop() }
+    }
+
     // Debounced persistence so dragging a slider doesn't hammer the disk.
     LaunchedEffect(Unit) {
         snapshotFlow { config }.debounce(300).collect { store.save(it) }
@@ -259,6 +289,14 @@ fun CheerScrollApp() {
                     } else {
                         Toast.makeText(context, context.getString(R.string.toast_import_failed), Toast.LENGTH_SHORT).show()
                     }
+                },
+                musicSet = musicUri != null,
+                musicOn = musicOn,
+                onPickMusic = { musicPicker.launch(arrayOf("audio/*")) },
+                onToggleMusic = { musicOn = it; MusicStore.setEnabled(context, it) },
+                onRemoveMusic = {
+                    music.stop(); musicUri = null; musicOn = false
+                    MusicStore.setUri(context, null); MusicStore.setEnabled(context, false)
                 },
                 modifier = Modifier.fillMaxHeight(0.72f),
             )

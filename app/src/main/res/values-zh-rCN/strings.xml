@@ -38,6 +38,10 @@
     <string name="tgl_sheen">流光扫过</string>
     <string name="tgl_beat">打拍脉动</string>
     <string name="beat_note">然后跟着音乐节奏点按标语。</string>
+    <string name="lbl_music">背景音乐</string>
+    <string name="act_pick_music">选择音乐</string>
+    <string name="act_change_music">更换</string>
+    <string name="act_remove">移除</string>
 
     <string name="lbl_flow">粒子流向</string>
     <string name="pdir_default">默认</string>
@@ -57,6 +61,8 @@
     <string name="align_start">左对齐</string>
     <string name="align_center">居中</string>
     <string name="align_end">右对齐</string>
+    <string name="tgl_vertical">竖排</string>
+    <string name="tgl_decor">角落贴纸</string>
 
     <!-- Style tab -->
     <string name="lbl_fill">填充</string>

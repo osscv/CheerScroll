@@ -32,6 +32,9 @@ class ConfigStore(context: Context) {
             letterSpacing = prefs.getFloat(K_SPACING, d.letterSpacing),
             sizeFraction = prefs.getFloat(K_SIZE, d.sizeFraction),
             textAlign = prefs.enum(K_ALIGN, d.textAlign),
+            verticalText = prefs.getBoolean(K_VERTICAL, d.verticalText),
+            decor = prefs.getBoolean(K_DECOR, d.decor),
+            decorEmoji = prefs.getString(K_DECOR_EMOJI, d.decorEmoji) ?: d.decorEmoji,
             highlight = prefs.getString(K_HL, d.highlight) ?: d.highlight,
             highlightColor = prefs.getLong(K_HL_COLOR, d.highlightColor),
             highlightGlow = prefs.getBoolean(K_HL_GLOW, d.highlightGlow),
@@ -90,6 +93,9 @@ class ConfigStore(context: Context) {
             .putFloat(K_SPACING, cfg.letterSpacing)
             .putFloat(K_SIZE, cfg.sizeFraction)
             .putString(K_ALIGN, cfg.textAlign.name)
+            .putBoolean(K_VERTICAL, cfg.verticalText)
+            .putBoolean(K_DECOR, cfg.decor)
+            .putString(K_DECOR_EMOJI, cfg.decorEmoji)
             .putString(K_HL, cfg.highlight)
             .putLong(K_HL_COLOR, cfg.highlightColor)
             .putBoolean(K_HL_GLOW, cfg.highlightGlow)
@@ -164,6 +170,9 @@ class ConfigStore(context: Context) {
         const val K_SPACING = "spacing"
         const val K_SIZE = "size"
         const val K_ALIGN = "align"
+        const val K_VERTICAL = "vertical"
+        const val K_DECOR = "decor"
+        const val K_DECOR_EMOJI = "decorEmoji"
         const val K_HL = "hl"
         const val K_HL_COLOR = "hlColor"
         const val K_HL_GLOW = "hlGlow"

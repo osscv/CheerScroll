@@ -50,6 +50,7 @@ crowd can't wreck it (long‑press to unlock).
 - Bold, ALL CAPS, letter spacing, alignment, multi‑line.
 - **Highlight a word** — give a name or phrase its own **color + extra glow**, and make it
   **linger at center** as it scrolls. (Yes: *"Happy Birthday, **Kai Hui**!"* 🎂)
+- **Vertical / stacked** text for portrait name‑badges, plus **corner emoji stickers**.
 - Write in **any language** — English, 中文, العربية… and drop in **any emoji** from your
   keyboard.
 
@@ -78,6 +79,7 @@ crowd can't wreck it (long‑press to unlock).
 - **Call‑and‑Response** — two messages auto‑swap ("ARE YOU READY?" ↔ "LET'S GO!").
 - **Setlist Deck** — swipe left/right on the sign to flip through your saved templates live.
 - **Sheen sweep** — a glossy light streak glides across the text.
+- **Background music** — loop your own audio track behind the sign (pauses with the app).
 
 **Save & share**
 - One‑tap **templates** (Stadium, Neon Night, Pride, LED Board, Birthday, 红包雨, Disco,
@@ -116,7 +118,7 @@ buttery scrolling with no per‑frame recomposition.
 
 ## 🗺 Roadmap
 
-Background music · neon sticker decorations · rotated vertical glyphs · more templates.
+Neon vector doodles · marquee separators · save‑to‑GIF · per‑letter colour · widgets.
 
 ---
 

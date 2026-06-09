@@ -40,6 +40,10 @@
     <string name="tgl_sheen">Sheen sweep</string>
     <string name="tgl_beat">Tap-the-beat pump</string>
     <string name="beat_note">Then tap the sign in time with the music.</string>
+    <string name="lbl_music">Background music</string>
+    <string name="act_pick_music">Pick music</string>
+    <string name="act_change_music">Change track</string>
+    <string name="act_remove">Remove</string>
 
     <string name="lbl_flow">Particle flow</string>
     <string name="pdir_default">Default</string>
@@ -59,6 +63,8 @@
     <string name="align_start">Left</string>
     <string name="align_center">Center</string>
     <string name="align_end">Right</string>
+    <string name="tgl_vertical">Vertical (stacked)</string>
+    <string name="tgl_decor">Corner stickers</string>
 
     <!-- Style tab -->
     <string name="lbl_fill">Fill</string>

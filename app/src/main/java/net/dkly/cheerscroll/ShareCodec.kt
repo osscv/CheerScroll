@@ -21,7 +21,11 @@ object ConfigCodec {
         o.put("altOn", cfg.alternate)
         o.put("pCnt", cfg.panelCount)
         o.put("pIdx", cfg.panelIndex)
+        o.put("vert", cfg.verticalText)
+        o.put("dec", cfg.decor)
+        o.put("decE", cfg.decorEmoji)
         o.put("font", cfg.font.name)
+        o.put("cf", cfg.customFontId)
         o.put("bold", cfg.bold)
         o.put("caps", cfg.allCaps)
         o.put("ls", cfg.letterSpacing.toDouble())
@@ -83,9 +87,13 @@ object ConfigCodec {
             textStyle = enumOpt(o, "ts", d.textStyle),
             altText = o.optString("alt", d.altText),
             alternate = o.optBoolean("altOn", d.alternate),
-            panelCount = o.optInt("pCnt", d.panelCount),
-            panelIndex = o.optInt("pIdx", d.panelIndex),
+            panelCount = o.optInt("pCnt", d.panelCount).coerceIn(1, 6),
+            panelIndex = o.optInt("pIdx", d.panelIndex).coerceAtLeast(0),
+            verticalText = o.optBoolean("vert", d.verticalText),
+            decor = o.optBoolean("dec", d.decor),
+            decorEmoji = o.optString("decE", d.decorEmoji),
             font = enumOpt(o, "font", d.font),
+            customFontId = o.optString("cf", d.customFontId),
             bold = o.optBoolean("bold", d.bold),
             allCaps = o.optBoolean("caps", d.allCaps),
             letterSpacing = o.optDouble("ls", d.letterSpacing.toDouble()).toFloat(),

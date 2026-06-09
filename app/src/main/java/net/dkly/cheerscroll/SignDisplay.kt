@@ -64,7 +64,7 @@ fun SignDisplay(config: SignConfig, customTypeface: Typeface?, beatPeriod: Float
     val effectiveText = if (showAlt && config.alternate && config.altText.isNotBlank()) config.altText else config.text
 
     val stamp: Stamp? = remember(
-        effectiveText, config.textStyle, config.panelCount, config.panelIndex, config.font, config.bold,
+        effectiveText, config.textStyle, config.verticalText, config.panelCount, config.panelIndex, config.font, config.bold,
         config.allCaps, config.letterSpacing, config.sizeFraction, config.motion, config.scrollDir,
         config.textAlign, config.fillMode, config.gradientDir, config.color1, config.color2, config.glow,
         config.glowStrength, config.outline, config.outlineColor, config.outlineWidth, config.outlineDots,
@@ -150,6 +150,10 @@ fun SignDisplay(config: SignConfig, customTypeface: Typeface?, beatPeriod: Float
         }
     }
     val sheenPath = remember { android.graphics.Path() }
+    val decorList = remember(config.decorEmoji) { splitEmojis(config.decorEmoji).ifEmpty { listOf("❤️") } }
+    val decorPaint = remember {
+        android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textAlign = android.graphics.Paint.Align.CENTER }
+    }
 
     Box(modifier.fillMaxSize()) {
         Canvas(Modifier.fillMaxSize().onSizeChanged { canvasSize = it }) {
@@ -168,6 +172,17 @@ fun SignDisplay(config: SignConfig, customTypeface: Typeface?, beatPeriod: Float
 
             drawIntoCanvas { canvas ->
                 val nc = canvas.nativeCanvas
+                // Neon corner stickers (static, not mirrored/scaled with the text).
+                if (config.decor) {
+                    val sz = minOf(size.width, size.height) * 0.12f
+                    decorPaint.textSize = sz
+                    val m = sz * 0.75f
+                    val baseY = sz * 0.34f
+                    nc.drawText(decorList[0], m, m + baseY, decorPaint)
+                    nc.drawText(decorList[1 % decorList.size], size.width - m, m + baseY, decorPaint)
+                    nc.drawText(decorList[2 % decorList.size], m, size.height - m + baseY, decorPaint)
+                    nc.drawText(decorList[3 % decorList.size], size.width - m, size.height - m + baseY, decorPaint)
+                }
                 val pf = particlesState.value
                 val layer = config.effectLayer
                 nc.save()

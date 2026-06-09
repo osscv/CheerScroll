@@ -74,6 +74,10 @@ data class SignConfig(
     val letterSpacing: Float = 0.04f,   // em
     val sizeFraction: Float = 0.62f,    // fraction of screen height the text band fills
     val textAlign: TextAlignH = TextAlignH.CENTER,
+    val verticalText: Boolean = false,  // stack glyphs top-to-bottom (vertical banner)
+    // Neon corner stickers (decorative emoji in the corners).
+    val decor: Boolean = false,
+    val decorEmoji: String = "❤️",
 
     // --- Highlight: emphasize a phrase (e.g. a name) in its own color ---
     val highlight: String = "",         // phrase within [text] to emphasize; blank = none
@@ -452,6 +456,57 @@ val Presets: List<Preset> = listOf(
             motion = MotionMode.STATIC,
             effect = SignEffect.CONFETTI, effectAmount = 0.5f,
             effectDir = ParticleDir.SWIRL, particleTrails = true, effectLayer = ParticleLayer.BOTH,
+        ),
+    ),
+    Preset(
+        "Welcome Home",
+        SignConfig(
+            text = "WELCOME HOME",
+            font = SignFont.SANS, bold = true, allCaps = true,
+            fillMode = FillMode.SOLID, color1 = 0xFF80D8FF,
+            glow = true, glowStrength = 0.55f,
+            bgMode = BgMode.SOLID, bgColor1 = 0xFF001018,
+            motion = MotionMode.SCROLL, scrollSpeed = 0.42f,
+            decor = true, decorEmoji = "✈️❤️",
+        ),
+    ),
+    Preset(
+        "Rock N Roll",
+        SignConfig(
+            text = "ROCK!",
+            font = SignFont.SANS, bold = true, allCaps = true,
+            fillMode = FillMode.FIRE,
+            glow = true, glowStrength = 0.6f, emboss3d = true,
+            bgMode = BgMode.SOLID, bgColor1 = 0xFF0A0A0A,
+            motion = MotionMode.BOUNCE, scrollSpeed = 0.55f,
+            decor = true, decorEmoji = "🤘🔥",
+        ),
+    ),
+    Preset(
+        "True Love",
+        SignConfig(
+            text = "I ♥ U",
+            font = SignFont.SANS, bold = true, allCaps = true,
+            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
+            color1 = 0xFFFF80AB, color2 = 0xFFFF1744,
+            glow = true, glowStrength = 0.7f, idlePulse = true,
+            bgMode = BgMode.GRADIENT, bgColor1 = 0xFF1A0010, bgColor2 = 0xFF3A001A,
+            motion = MotionMode.STATIC,
+            effect = SignEffect.EMOJI_FLOAT, effectEmoji = "❤️💕", effectAmount = 0.5f, effectLayer = ParticleLayer.BOTH,
+            decor = true, decorEmoji = "💖",
+        ),
+    ),
+    Preset(
+        "Name Badge",
+        SignConfig(
+            text = "KAI HUI",
+            font = SignFont.SANS, bold = true, allCaps = true,
+            fillMode = FillMode.SOLID, color1 = 0xFF00E5FF,
+            glow = true, glowStrength = 0.5f, led = true,
+            verticalText = true,
+            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
+            motion = MotionMode.STATIC,
+            orientation = SignOrientation.PORTRAIT,
         ),
     ),
     Preset(
