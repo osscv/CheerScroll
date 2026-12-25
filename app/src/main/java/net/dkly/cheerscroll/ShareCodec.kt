@@ -19,6 +19,7 @@ object ConfigCodec {
         o.put("ts", cfg.textStyle.name)
         o.put("alt", cfg.altText)
         o.put("altOn", cfg.alternate)
+        o.put("cd", cfg.countdown.name)
         o.put("pCnt", cfg.panelCount)
         o.put("pIdx", cfg.panelIndex)
         o.put("vert", cfg.verticalText)
@@ -87,6 +88,7 @@ object ConfigCodec {
             textStyle = enumOpt(o, "ts", d.textStyle),
             altText = o.optString("alt", d.altText),
             alternate = o.optBoolean("altOn", d.alternate),
+            countdown = enumOpt(o, "cd", d.countdown),
             panelCount = o.optInt("pCnt", d.panelCount).coerceIn(1, 6),
             panelIndex = o.optInt("pIdx", d.panelIndex).coerceAtLeast(0),
             verticalText = o.optBoolean("vert", d.verticalText),

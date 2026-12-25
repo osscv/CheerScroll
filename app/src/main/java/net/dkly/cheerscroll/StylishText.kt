@@ -74,7 +74,7 @@ object StylishText {
     /** Styles backed by fonts present on every Android device (no missing-glyph risk). */
     val safeStyles = listOf(TextStyleFx.NORMAL, TextStyleFx.CIRCLED, TextStyleFx.WIDE)
 
-    private val supportCache = HashMap<TextStyleFx, Boolean>()
+    private val supportCache = java.util.concurrent.ConcurrentHashMap<TextStyleFx, Boolean>()
 
     /**
      * True if the device's fonts actually *render* this style (not just claim coverage).

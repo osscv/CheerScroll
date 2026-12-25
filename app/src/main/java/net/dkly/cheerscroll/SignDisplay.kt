@@ -17,12 +17,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
@@ -31,11 +26,6 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.sin
-
-private val DiscoPalette = listOf(
-    Color(0xFFFF1744), Color(0xFFFFEA00), Color(0xFF00E676), Color(0xFF00B0FF),
-    Color(0xFFD500F9), Color(0xFFFF9100), Color(0xFF1DE9B6), Color(0xFFFF4081),
-)
 
 /**
  * Renders the live sign: an (optionally animated) background, the baked text [Stamp] on top
@@ -151,9 +141,7 @@ fun SignDisplay(config: SignConfig, customTypeface: Typeface?, beatPeriod: Float
     }
     val sheenPath = remember { android.graphics.Path() }
     val decorList = remember(config.decorEmoji) { splitEmojis(config.decorEmoji).ifEmpty { listOf("❤️") } }
-    val decorPaint = remember {
-        android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textAlign = android.graphics.Paint.Align.CENTER }
-    }
+    val decorPaint = remember { android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG) }
 
     Box(modifier.fillMaxSize()) {
         Canvas(Modifier.fillMaxSize().onSizeChanged { canvasSize = it }) {
@@ -173,16 +161,7 @@ fun SignDisplay(config: SignConfig, customTypeface: Typeface?, beatPeriod: Float
             drawIntoCanvas { canvas ->
                 val nc = canvas.nativeCanvas
                 // Neon corner stickers (static, not mirrored/scaled with the text).
-                if (config.decor) {
-                    val sz = minOf(size.width, size.height) * 0.12f
-                    decorPaint.textSize = sz
-                    val m = sz * 0.75f
-                    val baseY = sz * 0.34f
-                    nc.drawText(decorList[0], m, m + baseY, decorPaint)
-                    nc.drawText(decorList[1 % decorList.size], size.width - m, m + baseY, decorPaint)
-                    nc.drawText(decorList[2 % decorList.size], m, size.height - m + baseY, decorPaint)
-                    nc.drawText(decorList[3 % decorList.size], size.width - m, size.height - m + baseY, decorPaint)
-                }
+                if (config.decor) drawCornerStickers(nc, decorList, size.width, size.height, decorPaint)
                 val pf = particlesState.value
                 val layer = config.effectLayer
                 nc.save()
@@ -294,30 +273,6 @@ private fun hueRotate(deg: Float): ColorMatrix {
             0f, 0f, 0f, 1f, 0f,
         ),
     )
-}
-
-/** Paint the background — solid/gradient, or an animated rainbow / disco / pulse using [t] seconds. */
-private fun DrawScope.drawSignBackground(config: SignConfig, t: Float) {
-    when (config.bgMode) {
-        BgMode.SOLID -> drawRect(Color(config.bgColor1))
-        BgMode.GRADIENT -> drawRect(Brush.linearGradient(listOf(Color(config.bgColor1), Color(config.bgColor2))))
-        BgMode.RAINBOW -> drawRect(Color.hsv((t * lerp01(20f, 120f, config.bgSpeed)) % 360f, 0.82f, 0.55f))
-        BgMode.DISCO -> {
-            val pos = t * lerp01(0.8f, 3.0f, config.bgSpeed)
-            val i = pos.toInt()
-            drawRect(lerp(DiscoPalette[i % DiscoPalette.size], DiscoPalette[(i + 1) % DiscoPalette.size], pos - i))
-        }
-        BgMode.PULSE -> {
-            val p = (sin(t * 2f * PI.toFloat() * lerp01(0.2f, 1.0f, config.bgSpeed)) + 1f) / 2f
-            drawRect(
-                Brush.radialGradient(
-                    colors = listOf(Color(config.bgColor2), Color(config.bgColor1)),
-                    center = Offset(size.width / 2f, size.height / 2f),
-                    radius = lerp01(0.28f, 1.15f, p) * maxOf(size.width, size.height),
-                ),
-            )
-        }
-    }
 }
 
 private fun lerp01(a: Float, b: Float, t: Float): Float = a + (b - a) * t.coerceIn(0f, 1f)

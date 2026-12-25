@@ -1,12 +1,6 @@
 <resources>
     <!-- Header / overlay -->
-    <string name="hint_tap_hide">ketik papan tanda untuk sembunyi</string>
-    <string name="act_bright">☀ Terang</string>
-    <string name="act_dim">☀ Malap</string>
-    <string name="act_lock">🔒 Kunci</string>
-    <string name="act_done">Selesai</string>
-    <string name="edit_pill">✎  Sunting</string>
-    <string name="lock_hint">🔒  tekan lama untuk buka kunci</string>
+    <string name="lock_hint">Dikunci. Tekan lama untuk buka</string>
 
     <!-- Tabs -->
     <string name="tab_text">Teks</string>
@@ -15,10 +9,10 @@
     <string name="tab_motion">Gerakan</string>
 
     <!-- Text tab -->
-    <string name="lbl_sign_text">Teks papan tanda</string>
+    <string name="lbl_sign_text">Apa yang mahu ditulis?</string>
     <string name="lbl_font">Fon</string>
-    <string name="lbl_text_style">Gaya beragam</string>
-    <string name="tgl_3d">Emblem 3D</string>
+    <string name="lbl_text_style">Huruf hiasan</string>
+    <string name="tgl_3d">3D</string>
     <string name="tgl_wavy">Beralun</string>
     <string name="tgl_outline_dots">Garis luar bertitik</string>
     <string name="lbl_size">Saiz</string>
@@ -26,29 +20,28 @@
     <string name="lbl_alignment">Penjajaran</string>
     <string name="tgl_bold">Tebal</string>
     <string name="tgl_caps">HURUF BESAR</string>
-    <string name="act_import_font">＋ Import fon</string>
-    <string name="hint_font_delete">Tekan lama fon yang diimport untuk membuang</string>
-    <string name="font_load_failed">Tidak dapat memuatkan fail fon itu</string>
+    <string name="act_import_font">Import fon</string>
+    <string name="font_load_failed">Fail itu bukan fon yang boleh dibaca. Cuba fail .ttf atau .otf.</string>
 
-    <string name="lbl_alt">Tukar mesej automatik</string>
-    <string name="hint_alt">Mesej kedua (panggil &amp; sahut)</string>
-    <string name="tgl_alternate">Silih ganti</string>
-    <string name="lbl_panel">Sepanduk kumpulan — bilangan telefon</string>
-    <string name="lbl_panel_index">Telefon ini panel ke</string>
-    <string name="tgl_sheen">Sapuan kilau</string>
-    <string name="tgl_beat">Denyut ikut rentak</string>
-    <string name="beat_note">Kemudian ketik papan tanda mengikut rentak muzik.</string>
+    <string name="lbl_alt">Dua mesej silih berganti</string>
+    <string name="hint_alt">Mesej kedua</string>
+    <string name="tgl_alternate">Silih berganti</string>
+    <string name="lbl_panel">Berapa buah telefon?</string>
+    <string name="lbl_panel_index">Telefon ini, dikira dari kiri</string>
+    <string name="tgl_sheen">Kilauan</string>
+    <string name="tgl_beat">Berdenyut ikut rentak</string>
+    <string name="beat_note">Ketik papan tanda ikut rentak muzik. Tekan lama untuk sunting.</string>
     <string name="lbl_music">Muzik latar</string>
     <string name="act_pick_music">Pilih muzik</string>
     <string name="act_change_music">Tukar lagu</string>
     <string name="act_remove">Buang</string>
 
-    <string name="lbl_flow">Aliran zarah</string>
-    <string name="pdir_default">Lalai</string>
-    <string name="pdir_out">💥 Letup</string>
+    <string name="lbl_flow">Arah gerakan</string>
+    <string name="pdir_default">Semula jadi</string>
+    <string name="pdir_out">Letup</string>
     <string name="pdir_in">Kumpul</string>
     <string name="pdir_mixed">Campur</string>
-    <string name="pdir_swirl">🌀 Pusar</string>
+    <string name="pdir_swirl">Pusar</string>
 
     <string name="font_sans">Sans</string>
     <string name="font_condensed">Padat</string>
@@ -56,12 +49,11 @@
     <string name="font_mono">Mono</string>
     <string name="font_rounded">Bulat</string>
     <string name="font_hand">Tulisan</string>
-    <string name="font_custom">Tersuai</string>
 
     <string name="align_start">Kiri</string>
     <string name="align_center">Tengah</string>
     <string name="align_end">Kanan</string>
-    <string name="tgl_vertical">Menegak (bertindan)</string>
+    <string name="tgl_vertical">Bertindan</string>
     <string name="tgl_decor">Pelekat sudut</string>
 
     <!-- Style tab -->
@@ -71,7 +63,7 @@
     <string name="fill_rainbow">Pelangi</string>
     <string name="fill_chrome">Krom</string>
     <string name="fill_fire">Api</string>
-    <string name="tgl_pulse">Denyut bernafas</string>
+    <string name="tgl_pulse">Bernafas</string>
     <string name="tgl_trails">Ekor komet</string>
     <string name="lbl_grad_dir">Arah kecerunan</string>
     <string name="grad_vertical">Menegak</string>
@@ -85,7 +77,6 @@
     <string name="tgl_outline">Garis luar</string>
     <string name="lbl_outline_color">Warna garis luar</string>
     <string name="lbl_outline_width">Lebar garis luar</string>
-    <string name="lbl_custom_color">Tersuai</string>
 
     <!-- Background tab -->
     <string name="lbl_background">Latar belakang</string>
@@ -100,10 +91,10 @@
     <string name="motion_bounce">Lantun</string>
     <string name="lbl_speed">Kelajuan</string>
     <string name="lbl_direction">Arah</string>
-    <string name="dir_left">◀ Kiri</string>
-    <string name="dir_right">Kanan ▶</string>
-    <string name="tgl_flash">Denyar / denyut</string>
-    <string name="flash_note">Denyutan lembut, bukan denyar laju (selamat untuk fotosensitiviti).</string>
+    <string name="dir_left">Kiri</string>
+    <string name="dir_right">Kanan</string>
+    <string name="tgl_flash">Denyar lembut</string>
+    <string name="flash_note">Denyutan perlahan, bukan strob.</string>
 
     <!-- Background animation -->
     <string name="bg_rainbow">Pelangi</string>
@@ -113,59 +104,177 @@
 
     <!-- Effects tab -->
     <string name="tab_effects">Kesan</string>
-    <string name="lbl_effect">Kesan</string>
     <string name="fx_none">Tiada</string>
     <string name="fx_emoji_rain">Hujan emoji</string>
     <string name="fx_emoji_float">Naik</string>
     <string name="fx_confetti">Konfeti</string>
     <string name="fx_snow">Salji</string>
     <string name="fx_fireworks">Bunga api</string>
-    <string name="lbl_emoji">Emoji (ketik untuk gabung)</string>
+    <string name="lbl_emoji">Emoji</string>
     <string name="lbl_amount">Jumlah</string>
-    <string name="lbl_layer">Lapisan</string>
-    <string name="layer_front">Di depan</string>
-    <string name="layer_behind">Di belakang</string>
+    <string name="lbl_layer">Kedudukan</string>
+    <string name="layer_front">Di depan teks</string>
+    <string name="layer_behind">Di belakang teks</string>
     <string name="layer_both">Kedua-dua</string>
 
-    <!-- Saved / Share tab -->
-    <string name="tab_saved">Disimpan</string>
-    <string name="lbl_save_template">Simpan semasa sebagai templat</string>
-    <string name="hint_template_name">Nama templat</string>
+    <!-- Saving and sharing -->
     <string name="act_save">Simpan</string>
-    <string name="lbl_my_templates">Templat saya</string>
-    <string name="no_templates">Belum ada gaya disimpan</string>
-    <string name="act_apply">Guna</string>
     <string name="act_delete">Padam</string>
-    <string name="lbl_share">Kongsi / Eksport</string>
-    <string name="act_share">Kongsi kod</string>
-    <string name="act_copy">Salin</string>
-    <string name="lbl_import">Import kod</string>
-    <string name="hint_paste_code">Tampal kod CheerScroll</string>
-    <string name="act_import">Import</string>
+    <string name="lbl_share">Kongsi papan tanda ini</string>
+    <string name="act_share">Hantar kod</string>
+    <string name="act_copy">Salin kod</string>
+    <string name="lbl_import">Dapat kod daripada kawan?</string>
+    <string name="hint_paste_code">Tampal kod</string>
+    <string name="act_import">Buka papan tanda</string>
     <string name="share_subject">Papan tanda CheerScroll saya</string>
-    <string name="toast_copied">Disalin ke papan keratan</string>
-    <string name="toast_saved">Templat disimpan</string>
-    <string name="toast_imported">Gaya diimport</string>
-    <string name="toast_import_failed">Kod CheerScroll tidak sah</string>
+    <string name="toast_copied">Kod disalin</string>
+    <string name="toast_saved">Disimpan. Cari di tab Mula</string>
+    <string name="toast_imported">Papan tanda dibuka</string>
+    <string name="toast_import_failed">Kod itu tidak lengkap. Salin semuanya dan cuba lagi.</string>
 
     <!-- Highlight / render style / orientation -->
     <string name="lbl_highlight">Serlahkan perkataan</string>
-    <string name="hint_highlight">Perkataan untuk diserlahkan (cth. nama)</string>
-    <string name="lbl_highlight_color">Warna serlahan</string>
-    <string name="tgl_highlight_glow">Sinar tambahan pada serlahan</string>
-    <string name="tgl_highlight_dwell">Berhenti di tengah semasa menatal</string>
-    <string name="tgl_led">Matriks titik LED</string>
+    <string name="hint_highlight">Perkataan daripada mesej, contohnya nama</string>
+    <string name="tgl_highlight_glow">Sinar tambahan</string>
+    <string name="tgl_highlight_dwell">Berhenti di tengah</string>
+    <string name="tgl_led">Titik LED</string>
     <string name="tgl_color_cycle">Kitar warna</string>
-    <string name="tgl_mirror">Cermin (balik)</string>
-    <string name="dir_up">▲ Atas</string>
-    <string name="dir_down">Bawah ▼</string>
-    <string name="lbl_orientation">Orientasi papan tanda</string>
-    <string name="orient_landscape">Landskap</string>
-    <string name="orient_portrait">Potret</string>
-    <string name="orient_auto">Auto</string>
+    <string name="tgl_mirror">Cermin</string>
+    <string name="dir_up">Atas</string>
+    <string name="dir_down">Bawah</string>
+    <string name="lbl_orientation">Cara pegang telefon</string>
+    <string name="orient_landscape">Melintang</string>
+    <string name="orient_portrait">Menegak</string>
+    <string name="orient_auto">Mana-mana</string>
 
     <!-- Footer -->
     <string name="lbl_language">Bahasa</string>
     <string name="lang_system">Sistem</string>
     <string name="made_by">CheerScroll oleh DKLY</string>
+
+    <!-- Editor -->
+    <string name="tab_start">Mula</string>
+    <string name="tab_more">Lagi</string>
+    <string name="act_show">Papar</string>
+    <string name="act_undo">Buat asal</string>
+    <string name="act_cancel">Batal</string>
+    <string name="cd_lock">Papar dan kunci</string>
+    <string name="cd_show_full">Papar skrin penuh</string>
+    <string name="cd_clear">Kosongkan teks</string>
+    <string name="cd_swatch_custom">Pilih apa-apa warna</string>
+    <string name="hint_edit_tap">Ketik di mana-mana untuk sunting</string>
+    <string name="hint_edit_hold">Tekan lama untuk sunting</string>
+
+    <!-- Start tab -->
+    <string name="lbl_looks">Pilih rupa</string>
+    <string name="act_surprise">Kejutkan saya</string>
+    <string name="tgl_keep_words">Kekalkan teks saya</string>
+    <string name="cat_all">Semua</string>
+    <string name="cat_saved">Disimpan</string>
+    <string name="cat_cheer">Sorak</string>
+    <string name="cat_concert">Konsert</string>
+    <string name="cat_love">Cinta</string>
+    <string name="cat_party">Parti</string>
+    <string name="cat_festive">Perayaan</string>
+    <string name="cat_retro">Retro</string>
+    <string name="cat_everyday">Harian</string>
+    <string name="act_save_sign">Simpan papan tanda ini</string>
+    <string name="hint_sign_name">Nama</string>
+    <string name="no_saved">Belum ada yang disimpan. Simpan dua atau lebih, kemudian leret papan tanda skrin penuh untuk bertukar.</string>
+    <string name="lbl_autoplay">Tukar secara automatik</string>
+    <string name="autoplay_off">Mati</string>
+    <string name="autoplay_every">Setiap %1$d s</string>
+    <string name="dlg_delete_sign">Padam “%1$s”?</string>
+    <string name="dlg_no_undo">Tindakan ini tidak boleh dibuat asal.</string>
+    <string name="cd_delete_sign">Padam %1$s</string>
+
+    <!-- Text and style tabs -->
+    <string name="lbl_format">Saiz dan susun atur</string>
+    <string name="act_remove_font">Buang fon</string>
+    <string name="dlg_remove_font">Buang fon “%1$s”?</string>
+    <string name="hint_alternate">Bertukar setiap beberapa saat, sesuai untuk panggil dan sahut.</string>
+    <string name="lbl_countdown">Kira detik</string>
+    <string name="hint_countdown">Mengira detik apabila dipaparkan, kemudian mendedahkan mesej anda.</string>
+    <string name="cd_off">Mati</string>
+    <string name="cd_s10">10 s</string>
+    <string name="cd_s30">30 s</string>
+    <string name="cd_m1">1 min</string>
+    <string name="cd_m5">5 min</string>
+    <string name="cd_midnight">Hingga tengah malam</string>
+    <string name="lbl_finish">Sentuhan akhir</string>
+    <string name="fill_letters">Huruf</string>
+    <string name="fill_neon">Tiub neon</string>
+    <string name="fill_stripes">Gula-gula</string>
+    <string name="fill_gold">Emas</string>
+    <string name="fill_ice">Ais</string>
+    <string name="fill_holo">Hologram</string>
+
+    <!-- Background, effects and motion tabs -->
+    <string name="bg_stars">Bintang</string>
+    <string name="bg_aurora">Aurora</string>
+    <string name="bg_sunburst">Sinaran</string>
+    <string name="bg_stripes">Jalur</string>
+    <string name="bg_dots">Titik</string>
+    <string name="bg_grid">Grid retro</string>
+    <string name="fx_sparkles">Kilauan</string>
+    <string name="fx_hearts">Hati</string>
+    <string name="fx_petals">Kelopak</string>
+    <string name="fx_bubbles">Buih</string>
+    <string name="lbl_adjust">Laraskan</string>
+    <string name="lbl_rhythm">Rasai muzik</string>
+    <string name="tgl_shake">Goncang untuk konfeti</string>
+    <string name="shake_note">Goncang telefon semasa papan tanda dipaparkan.</string>
+
+    <!-- More tab -->
+    <string name="act_share_picture">Kongsi gambar</string>
+    <string name="toast_share_failed">Gambar tidak dapat dibuat. Cuba lagi.</string>
+    <string name="lbl_screen">Skrin</string>
+    <string name="tgl_brightness">Kecerahan penuh</string>
+    <string name="brightness_note">Sentiasa hidup semasa dikunci.</string>
+    <string name="lbl_group">Sepanduk kumpulan</string>
+    <string name="hint_group">Berdiri sebaris dan setiap telefon memaparkan sebahagian mesej.</string>
+    <string name="group_one">Telefon ini sahaja</string>
+    <string name="lbl_legal">Privasi dan terma</string>
+    <string name="legal_privacy">Dasar privasi</string>
+    <string name="legal_terms">Terma penggunaan</string>
+    <string name="legal_disclaimer">Penafian</string>
+    <string name="cd_close">Tutup</string>
+
+    <string-array name="quick_phrases">
+        <item>JOM!</item>
+        <item>SELAMAT HARI JADI!</item>
+        <item>SELAMAT PULANG</item>
+        <item>SAYA SAYANG AWAK</item>
+        <item>LAGI SEKALI!</item>
+        <item>AYUH, PASUKAN!</item>
+        <item>TAHNIAH!</item>
+        <item>SUDI KAHWIN?</item>
+        <item>TERIMA KASIH!</item>
+        <item>SATU LAGU LAGI!</item>
+        <item>HARI TERBAIK</item>
+        <item>SELAMAT TAHUN BARU!</item>
+    </string-array>
+
+    <string-array name="swatch_names">
+        <item>Putih</item>
+        <item>Hitam</item>
+        <item>Kuning</item>
+        <item>Ambar</item>
+        <item>Oren</item>
+        <item>Oren tua</item>
+        <item>Merah</item>
+        <item>Merah jambu</item>
+        <item>Ungu</item>
+        <item>Ungu tua</item>
+        <item>Indigo</item>
+        <item>Biru</item>
+        <item>Biru muda</item>
+        <item>Sian</item>
+        <item>Biru kehijauan</item>
+        <item>Hijau</item>
+        <item>Hijau muda</item>
+        <item>Hijau limau</item>
+        <item>Perang</item>
+        <item>Kelabu biru</item>
+    </string-array>
 </resources>

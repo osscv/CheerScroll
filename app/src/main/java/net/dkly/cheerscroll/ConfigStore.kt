@@ -16,6 +16,9 @@ class ConfigStore(context: Context) {
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+    /** True until the first sign is saved — a brand-new user, who should land in the editor. */
+    val isFirstRun: Boolean get() = !prefs.contains(K_TEXT)
+
     fun load(): SignConfig {
         val d = SignConfig()
         return SignConfig(
@@ -23,6 +26,7 @@ class ConfigStore(context: Context) {
             textStyle = prefs.enum(K_TEXTSTYLE, d.textStyle),
             altText = prefs.getString(K_ALT_TEXT, d.altText) ?: d.altText,
             alternate = prefs.getBoolean(K_ALTERNATE, d.alternate),
+            countdown = prefs.enum(K_COUNTDOWN, d.countdown),
             panelCount = prefs.getInt(K_PANEL_COUNT, d.panelCount),
             panelIndex = prefs.getInt(K_PANEL_INDEX, d.panelIndex),
             font = prefs.enum(K_FONT, d.font),
@@ -84,6 +88,7 @@ class ConfigStore(context: Context) {
             .putString(K_TEXTSTYLE, cfg.textStyle.name)
             .putString(K_ALT_TEXT, cfg.altText)
             .putBoolean(K_ALTERNATE, cfg.alternate)
+            .putString(K_COUNTDOWN, cfg.countdown.name)
             .putInt(K_PANEL_COUNT, cfg.panelCount)
             .putInt(K_PANEL_INDEX, cfg.panelIndex)
             .putString(K_FONT, cfg.font.name)
@@ -161,6 +166,7 @@ class ConfigStore(context: Context) {
         const val K_TEXTSTYLE = "textStyle"
         const val K_ALT_TEXT = "altText"
         const val K_ALTERNATE = "alternate"
+        const val K_COUNTDOWN = "countdown"
         const val K_PANEL_COUNT = "panelCount"
         const val K_PANEL_INDEX = "panelIndex"
         const val K_FONT = "font"

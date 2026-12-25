@@ -38,6 +38,20 @@ object LocaleStore {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }
 
+/** Seconds each saved sign stays up before the next one, or 0 to change only by swiping. */
+object AutoplayStore {
+    private const val KEY = "autoplay"
+
+    fun seconds(context: Context): Int = prefs(context).getInt(KEY, 0)
+
+    fun setSeconds(context: Context, seconds: Int) {
+        prefs(context).edit().putInt(KEY, seconds).apply()
+    }
+
+    private fun prefs(context: Context) =
+        context.applicationContext.getSharedPreferences("cheerscroll_app", Context.MODE_PRIVATE)
+}
+
 /** Wrap [base] with the persisted language, or return it unchanged when following the system. */
 fun wrapLocale(base: Context): Context {
     val lang = LocaleStore.language(base)

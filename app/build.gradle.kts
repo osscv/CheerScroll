@@ -6,13 +6,15 @@ plugins {
 android {
     namespace = "net.dkly.cheerscroll"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
         applicationId = "net.dkly.cheerscroll"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -32,6 +34,10 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    bundle {
+        // The language can be switched inside the app, so every install needs all of them.
+        language { enableSplit = false }
     }
 }
 

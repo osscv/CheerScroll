@@ -3,7 +3,12 @@ package net.dkly.cheerscroll
 import androidx.compose.runtime.Immutable
 
 /** How the glyphs themselves are painted. These are mutually exclusive. */
-enum class FillMode { SOLID, GRADIENT, RAINBOW, CHROME, FIRE }
+enum class FillMode { SOLID, GRADIENT, RAINBOW, LETTERS, NEON, STRIPES, GOLD, CHROME, ICE, HOLO, FIRE }
+
+/** True when the fill uses the first / second user-picked text colour. */
+val FillMode.usesColor1: Boolean
+    get() = this == FillMode.SOLID || this == FillMode.GRADIENT || this == FillMode.STRIPES || this == FillMode.NEON
+val FillMode.usesColor2: Boolean get() = this == FillMode.GRADIENT || this == FillMode.STRIPES
 
 /** Direction of a two-stop gradient fill. */
 enum class GradientDir { VERTICAL, HORIZONTAL, DIAGONAL }
@@ -15,11 +20,19 @@ enum class GradientDir { VERTICAL, HORIZONTAL, DIAGONAL }
  */
 enum class SignFont { SANS, CONDENSED, SERIF, MONO, ROUNDED, HAND, CUSTOM }
 
-/** Background style behind the text. RAINBOW / DISCO / PULSE animate over time. */
-enum class BgMode { SOLID, GRADIENT, RAINBOW, DISCO, PULSE }
+/** Background style behind the text. Everything except SOLID and GRADIENT animates over time. */
+enum class BgMode { SOLID, GRADIENT, STARS, AURORA, SUNBURST, STRIPES, DOTS, GRID, PULSE, RAINBOW, DISCO }
+
+/** True when the background uses the first / second user-picked background colour. */
+val BgMode.usesColor1: Boolean get() = this != BgMode.RAINBOW && this != BgMode.DISCO
+val BgMode.usesColor2: Boolean get() = usesColor1 && this != BgMode.SOLID && this != BgMode.STARS
 
 /** A fun particle overlay drawn over the sign. */
-enum class SignEffect { NONE, EMOJI_RAIN, EMOJI_FLOAT, CONFETTI, SNOW, FIREWORKS }
+enum class SignEffect {
+    NONE, EMOJI_RAIN, EMOJI_FLOAT, CONFETTI, SPARKLES, HEARTS, PETALS, BUBBLES, SNOW, FIREWORKS;
+
+    val usesEmoji: Boolean get() = this == EMOJI_RAIN || this == EMOJI_FLOAT
+}
 
 /** Whether the particle effect draws in front of the text, behind it, or split across both. */
 enum class ParticleLayer { FRONT, BEHIND, BOTH }
@@ -40,6 +53,9 @@ enum class MotionMode { STATIC, SCROLL, BOUNCE }
 enum class ScrollDir { LEFT, RIGHT, UP, DOWN }
 
 val ScrollDir.isVertical: Boolean get() = this == ScrollDir.UP || this == ScrollDir.DOWN
+
+/** Count down when the sign is shown, then reveal the message. */
+enum class Countdown(val seconds: Int) { OFF(0), S10(10), S30(30), M1(60), M5(300), MIDNIGHT(0) }
 
 /** Horizontal alignment of each line within a multi-line block. */
 enum class TextAlignH { START, CENTER, END }
@@ -64,6 +80,7 @@ data class SignConfig(
     // Call-and-response: auto-swap between [text] and [altText] every few seconds.
     val altText: String = "",
     val alternate: Boolean = false,
+    val countdown: Countdown = Countdown.OFF,
     // Group banner: spell one slogan across N phones — this phone shows panel [panelIndex] of [panelCount].
     val panelCount: Int = 1,
     val panelIndex: Int = 0,
@@ -114,7 +131,7 @@ data class SignConfig(
     val bgMode: BgMode = BgMode.SOLID,
     val bgColor1: Long = 0xFF000000,
     val bgColor2: Long = 0xFF1A237E,
-    val bgSpeed: Float = 0.5f,          // animation rate for RAINBOW / DISCO / PULSE
+    val bgSpeed: Float = 0.5f,          // animation rate for the animated backgrounds
 
     // --- Fun particle effect ---
     val effect: SignEffect = SignEffect.NONE,
@@ -137,7 +154,7 @@ data class SignConfig(
 ) {
     /** True when the background style animates over time. */
     val bgAnimated: Boolean
-        get() = bgMode == BgMode.RAINBOW || bgMode == BgMode.DISCO || bgMode == BgMode.PULSE
+        get() = bgMode != BgMode.SOLID && bgMode != BgMode.GRADIENT
 
     /** True when any per-frame animation needs to run (drives the frame loop). */
     val isAnimated: Boolean
@@ -159,368 +176,4 @@ val SwatchPalette: List<Long> = listOf(
     0xFF9C27B0, 0xFF673AB7, 0xFF3F51B5, 0xFF2196F3,
     0xFF03A9F4, 0xFF00BCD4, 0xFF009688, 0xFF4CAF50,
     0xFF8BC34A, 0xFFCDDC39, 0xFF795548, 0xFF607D8B,
-)
-
-/** A named, ready-to-use sign the user can apply with one tap. */
-data class Preset(val name: String, val config: SignConfig)
-
-/**
- * Built-in presets. Each is a full config so applying one is just a state swap.
- * They deliberately span the feature space (solid/gradient/rainbow, glow, scroll/bounce/static,
- * several fonts and gradient directions) so tapping through them doubles as a feature tour.
- */
-val Presets: List<Preset> = listOf(
-    Preset(
-        "Stadium",
-        SignConfig(
-            text = "LET'S GO!",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFFFFEB3B,
-            glow = true, glowStrength = 0.5f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.45f, scrollDir = ScrollDir.LEFT,
-        ),
-    ),
-    Preset(
-        "Neon Night",
-        SignConfig(
-            text = "FANTASTIC!",
-            font = SignFont.CONDENSED, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFFFF2D95,
-            glow = true, glowStrength = 0.85f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF05010F,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.4f,
-        ),
-    ),
-    Preset(
-        "Pride",
-        SignConfig(
-            text = "LOVE WINS",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.RAINBOW,
-            glow = true, glowStrength = 0.35f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.4f,
-        ),
-    ),
-    Preset(
-        "Golden Hour",
-        SignConfig(
-            text = "HAPPY\nBIRTHDAY",
-            font = SignFont.SERIF, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFFF176, color2 = 0xFFFF8F00,
-            glow = true, glowStrength = 0.5f,
-            bgMode = BgMode.GRADIENT, bgColor1 = 0xFF1A0E00, bgColor2 = 0xFF4E2A00,
-            motion = MotionMode.STATIC,
-        ),
-    ),
-    Preset(
-        "Marry Me",
-        SignConfig(
-            text = "Marry Me?",
-            font = SignFont.HAND, bold = true, allCaps = false,
-            fillMode = FillMode.SOLID, color1 = 0xFFFFFFFF,
-            glow = true, glowStrength = 0.7f,
-            bgMode = BgMode.GRADIENT, bgColor1 = 0xFF3A0A12, bgColor2 = 0xFF7A0A1E,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.28f,
-        ),
-    ),
-    Preset(
-        "Pickup",
-        SignConfig(
-            text = "WELCOME HOME",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFF00E5FF,
-            glow = false,
-            outline = true, outlineColor = 0xFF003C46, outlineWidth = 0.05f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFFFFFFFF,
-            motion = MotionMode.STATIC,
-        ),
-    ),
-    Preset(
-        "Bounce",
-        SignConfig(
-            text = "GO TEAM!",
-            font = SignFont.ROUNDED, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.HORIZONTAL,
-            color1 = 0xFF00E676, color2 = 0xFF2979FF,
-            glow = true, glowStrength = 0.5f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.BOUNCE, scrollSpeed = 0.5f,
-        ),
-    ),
-    Preset(
-        "新年快乐",
-        SignConfig(
-            text = "新年快乐",
-            font = SignFont.SANS, bold = true, allCaps = false,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFFE082, color2 = 0xFFFF6D00,
-            glow = true, glowStrength = 0.6f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFFB71C1C,
-            motion = MotionMode.STATIC,
-        ),
-    ),
-    Preset(
-        "红包雨",
-        SignConfig(
-            text = "恭喜发财",
-            font = SignFont.SANS, bold = true, allCaps = false,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFFF59D, color2 = 0xFFFFB300,
-            glow = true, glowStrength = 0.55f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFFC62828,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.EMOJI_RAIN, effectEmoji = "🧧", effectAmount = 0.7f,
-        ),
-    ),
-    Preset(
-        "Disco",
-        SignConfig(
-            text = "PARTY!",
-            font = SignFont.ROUNDED, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFFFFFFFF,
-            glow = true, glowStrength = 0.7f,
-            outline = true, outlineColor = 0xFF000000, outlineWidth = 0.04f,
-            bgMode = BgMode.DISCO, bgSpeed = 0.6f,
-            motion = MotionMode.BOUNCE, scrollSpeed = 0.5f,
-            effect = SignEffect.CONFETTI, effectAmount = 0.6f,
-        ),
-    ),
-    Preset(
-        "Celebrate",
-        SignConfig(
-            text = "CONGRATS!",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.RAINBOW,
-            glow = true, glowStrength = 0.45f,
-            bgMode = BgMode.PULSE, bgColor1 = 0xFF1A0033, bgColor2 = 0xFF4A148C, bgSpeed = 0.4f,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.4f,
-            effect = SignEffect.EMOJI_FLOAT, effectEmoji = "🎈", effectAmount = 0.5f,
-            effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Fireworks",
-        SignConfig(
-            text = "HAPPY\nNEW YEAR",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFFF59D, color2 = 0xFFFFC107,
-            glow = true, glowStrength = 0.6f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF05010F,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.FIREWORKS, effectAmount = 0.6f, effectSpeed = 0.5f,
-            effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Let It Snow",
-        SignConfig(
-            text = "Let it snow",
-            font = SignFont.HAND, bold = true, allCaps = false,
-            fillMode = FillMode.SOLID, color1 = 0xFFE1F5FE,
-            glow = true, glowStrength = 0.5f,
-            bgMode = BgMode.GRADIENT, bgColor1 = 0xFF0D1B3E, bgColor2 = 0xFF1B3A6B,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.SNOW, effectAmount = 0.6f, effectSpeed = 0.35f,
-            effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Birthday",
-        SignConfig(
-            text = "Happy Birthday, Kai Hui!",
-            font = SignFont.SANS, bold = true, allCaps = false,
-            fillMode = FillMode.SOLID, color1 = 0xFFFFFFFF,
-            glow = true, glowStrength = 0.5f,
-            highlight = "Kai Hui", highlightColor = 0xFFFF4081, highlightGlow = true, highlightDwell = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF0A0A14,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.4f, scrollDir = ScrollDir.LEFT,
-            effect = SignEffect.CONFETTI, effectAmount = 0.4f, effectLayer = ParticleLayer.FRONT,
-        ),
-    ),
-    Preset(
-        "LED Board",
-        SignConfig(
-            text = "GAME DAY!",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFFFF3D00,
-            glow = true, glowStrength = 0.4f,
-            led = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.5f, scrollDir = ScrollDir.LEFT,
-        ),
-    ),
-    Preset(
-        "LED Rainbow",
-        SignConfig(
-            text = "LED",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.RAINBOW,
-            glow = true, glowStrength = 0.4f,
-            led = true, colorCycle = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.STATIC,
-        ),
-    ),
-    Preset(
-        "Super Star",
-        SignConfig(
-            text = "镜头看这里！你是全场唯一的光",
-            font = SignFont.SANS, bold = true, allCaps = false,
-            fillMode = FillMode.SOLID, color1 = 0xFFFFD600,
-            glow = true, glowStrength = 0.5f,
-            led = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.42f, scrollDir = ScrollDir.LEFT,
-            effect = SignEffect.EMOJI_RAIN, effectEmoji = "✨", effectAmount = 0.4f, effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Vertical",
-        SignConfig(
-            text = "LOVE",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFF1744, color2 = 0xFFFF4081,
-            glow = true, glowStrength = 0.55f,
-            led = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF120006,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.4f, scrollDir = ScrollDir.UP,
-            orientation = SignOrientation.PORTRAIT,
-            effect = SignEffect.EMOJI_RAIN, effectEmoji = "🧧", effectAmount = 0.3f, effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Together",
-        SignConfig(
-            text = "Together forever!",
-            font = SignFont.HAND, bold = true, allCaps = false,
-            fillMode = FillMode.SOLID, color1 = 0xFFFFFFFF,
-            glow = true, glowStrength = 0.6f,
-            bgMode = BgMode.GRADIENT, bgColor1 = 0xFF4A148C, bgColor2 = 0xFF7B1FA2,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.EMOJI_FLOAT, effectEmoji = "💜🤍", effectAmount = 0.45f, effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "3D Gold",
-        SignConfig(
-            text = "CHAMPIONS",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFFF8E1, color2 = 0xFFFFB300,
-            glow = true, glowStrength = 0.35f,
-            emboss3d = true,
-            outline = true, outlineColor = 0xFF5D4037, outlineWidth = 0.03f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF0A0A0A,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.4f,
-        ),
-    ),
-    Preset(
-        "Chrome",
-        SignConfig(
-            text = "CHAMPIONS",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.CHROME,
-            glow = true, glowStrength = 0.35f,
-            outline = true, outlineColor = 0xFF1A1A1A, outlineWidth = 0.025f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF0A0A0A,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.42f,
-        ),
-    ),
-    Preset(
-        "On Fire",
-        SignConfig(
-            text = "GOAL!!!",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.FIRE,
-            glow = true, glowStrength = 0.55f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF0A0000,
-            motion = MotionMode.BOUNCE, scrollSpeed = 0.5f,
-            effect = SignEffect.EMOJI_FLOAT, effectEmoji = "🔥", effectAmount = 0.4f,
-            effectDir = ParticleDir.UP, particleTrails = true, effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Galaxy",
-        SignConfig(
-            text = "★ DREAM ★",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.DIAGONAL,
-            color1 = 0xFFE040FB, color2 = 0xFF18FFFF,
-            glow = true, glowStrength = 0.5f, idlePulse = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF05010F,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.CONFETTI, effectAmount = 0.5f,
-            effectDir = ParticleDir.SWIRL, particleTrails = true, effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
-    Preset(
-        "Welcome Home",
-        SignConfig(
-            text = "WELCOME HOME",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFF80D8FF,
-            glow = true, glowStrength = 0.55f,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF001018,
-            motion = MotionMode.SCROLL, scrollSpeed = 0.42f,
-            decor = true, decorEmoji = "✈️❤️",
-        ),
-    ),
-    Preset(
-        "Rock N Roll",
-        SignConfig(
-            text = "ROCK!",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.FIRE,
-            glow = true, glowStrength = 0.6f, emboss3d = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF0A0A0A,
-            motion = MotionMode.BOUNCE, scrollSpeed = 0.55f,
-            decor = true, decorEmoji = "🤘🔥",
-        ),
-    ),
-    Preset(
-        "True Love",
-        SignConfig(
-            text = "I ♥ U",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.VERTICAL,
-            color1 = 0xFFFF80AB, color2 = 0xFFFF1744,
-            glow = true, glowStrength = 0.7f, idlePulse = true,
-            bgMode = BgMode.GRADIENT, bgColor1 = 0xFF1A0010, bgColor2 = 0xFF3A001A,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.EMOJI_FLOAT, effectEmoji = "❤️💕", effectAmount = 0.5f, effectLayer = ParticleLayer.BOTH,
-            decor = true, decorEmoji = "💖",
-        ),
-    ),
-    Preset(
-        "Name Badge",
-        SignConfig(
-            text = "KAI HUI",
-            font = SignFont.SANS, bold = true, allCaps = true,
-            fillMode = FillMode.SOLID, color1 = 0xFF00E5FF,
-            glow = true, glowStrength = 0.5f, led = true,
-            verticalText = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF000000,
-            motion = MotionMode.STATIC,
-            orientation = SignOrientation.PORTRAIT,
-        ),
-    ),
-    Preset(
-        "Fancy",
-        SignConfig(
-            text = "Sparkle",
-            textStyle = TextStyleFx.CIRCLED,
-            font = SignFont.SANS, bold = true, allCaps = false,
-            fillMode = FillMode.GRADIENT, gradientDir = GradientDir.DIAGONAL,
-            color1 = 0xFFE040FB, color2 = 0xFF00E5FF,
-            glow = true, glowStrength = 0.6f, wavy = true,
-            bgMode = BgMode.SOLID, bgColor1 = 0xFF0B0014,
-            motion = MotionMode.STATIC,
-            effect = SignEffect.EMOJI_FLOAT, effectEmoji = "✨💖", effectAmount = 0.4f, effectLayer = ParticleLayer.BOTH,
-        ),
-    ),
 )

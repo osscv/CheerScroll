@@ -1,129 +1,94 @@
 <div align="center">
 
-# ✨ CheerScroll ✨
+# CheerScroll
 
-### Your phone is the sign. Hold it up. 🔥
+**Turn your phone into a glowing LED sign.**
+For concerts, matches, airport pickups, proposals and birthdays.
 
 **English** · [简体中文](README.zh-CN.md) · [Bahasa Melayu](README.ms.md)
 
-*Turn any phone or tablet into a glowing LED banner — for concerts, stadiums,
-airport pickups, proposals, birthdays, 春节, or just for the fun of it.*
-
-An app by **DKLY** — [www.dkly.net](https://www.dkly.net)
+![A CheerScroll sign](docs/banner.jpg)
 
 </div>
 
----
+## How it works
 
-<div align="center">
+1. **Type** your words.
+2. **Tap a look** you like.
+3. Press **Show** and hold up your phone.
 
-| LED dot-matrix | Highlight a name | Vertical banner |
-|:---:|:---:|:---:|
-| ![LED](docs/screenshot-led.png) | ![Highlight](docs/screenshot-highlight.png) | ![Vertical](docs/screenshot-vertical.png) |
-| Rainbow LED + color cycle | "Kai Hui" pops + lingers | Portrait + 🧧 rain |
+Tap the sign to edit it again. In a crowd, press the **lock** instead: only a long press unlocks it.
 
-| 3D emblem | Chrome | Fire + trails |
-|:---:|:---:|:---:|
-| ![3D](docs/screenshot-3d.png) | ![Chrome](docs/screenshot-chrome.png) | ![Fire](docs/screenshot-fire.png) |
+![The editor: Start, Style and Effects tabs](docs/editor.png)
 
-| Fancy bubble text | Red‑packet rain |
-|:---:|:---:|
-| ![Fancy](docs/screenshot-fancy.png) | ![Fun](docs/screenshot-fun.png) |
+## 66 ready-made looks
 
-![Neon scroller](docs/screenshot-sign.png)
+Every look works with your own words. Can't decide? Press **Surprise me**.
 
-</div>
+![A sample of the looks](docs/looks.jpg)
 
----
+## Features
 
-## 💡 What it does
+| | |
+|---|---|
+| **Text** | 6 fonts plus your own `.ttf` / `.otf` files, any language, emoji, several lines, stacked text, one highlighted word |
+| **Fills** | Solid, gradient, rainbow, letters, neon tube, candy, gold, chrome, ice, hologram, fire |
+| **Finish** | Glow, outline, 3D, wavy, LED dots, shine, color cycle, breathing, mirrored |
+| **Backgrounds** | Solid, gradient, stars, aurora, sunburst, stripes, dots, retro grid, pulse, rainbow, disco |
+| **Effects** | Emoji rain, rising emoji, confetti, sparkles, hearts, petals, bubbles, snow, fireworks |
+| **Motion** | Still, scrolling in four directions, or bouncing |
+| **Showtime** | Countdown with a confetti reveal, tap to the beat, shake for confetti, two messages in turn, background music |
+| **Groups** | Split one message across up to 6 phones standing in a row |
+| **Saved signs** | Swipe between them on the full screen, or let them change by themselves |
+| **Sharing** | Send a picture, or a code that opens the same sign on a friend's phone |
 
-Type your message, pick a look, and **hold your phone up**. Tap once to hide the
-controls — now it's a pure, glowing sign. Tap **🔒 Lock** at showtime so a jostling
-crowd can't wreck it (long‑press to unlock).
+The editor always shows a live preview, and **Undo** takes back up to 50 steps.
 
-## 🎨 Make it yours
+**Private:** no account, no ads, no tracking, and the app never asks for internet access.
+**Gentle on the eyes:** the flash is a slow pulse, never a strobe, and is off until you turn it on.
 
-**Text & type**
-- Big auto‑sized text, **6 font families** + a **font library** — import as many `.ttf`/`.otf`
-  display fonts as you like (Super Woobly, JellyPie, a brush script…) and switch with a tap.
-- Bold, ALL CAPS, letter spacing, alignment, multi‑line.
-- **Highlight a word** — give a name or phrase its own **color + extra glow**, and make it
-  **linger at center** as it scrolls. (Yes: *"Happy Birthday, **Kai Hui**!"* 🎂)
-- **Vertical / stacked** text for portrait name‑badges, plus **corner emoji stickers**.
-- Write in **any language** — English, 中文, العربية… and drop in **any emoji** from your
-  keyboard.
+## Build it
 
-**Look**
-- Fill: **Solid / Gradient** (V/H/diagonal) **/ Rainbow / Chrome / Fire**, neon **glow**,
-  **outline** (solid or dotted).
-- **3D emblem** extrude, **wavy** baseline, and **fancy Unicode** styles (Ⓑⓤⓑⓑⓛⓔ, Ｗｉｄｅ).
-- **LED dot‑matrix mode** 🟢, **color‑cycle**, **mirror**, and a hands‑off **breathing pulse**.
-- Background: solid, gradient, or animated **Rainbow / Disco / Pulse**.
-
-**Motion**
-- **Static**, **Scroll** (←/→/**↑/↓**, with speed), or **Bounce**, plus a gentle **flash**.
-- **Landscape, Portrait, or Auto** orientation — wide fan banner *or* tall vertical sign.
-
-**Particles** 🎉
-- **Emoji rain** (mix several emojis!), **rising** balloons, **confetti**, **snow**, and
-  **fireworks** — tune amount + speed, place them **in front of / behind / both**, add
-  glowing **comet trails**, and flow them **any direction**: down, up, sideways, **explode
-  out**, **implode in**, **mixed**, or **🌀 swirl**.
-- 🧧 red‑packet rain, ✨ sparkles, ❤️ hearts… whatever you type.
-
-**Crowd & showtime** 🏟️
-- **Group Banner Split** — type one slogan, set each phone to "panel X of N", and friends in a
-  row spell the whole thing across their screens.
-- **Tap‑the‑Beat** — tap the sign in time with the music and it pumps on the BPM.
-- **Call‑and‑Response** — two messages auto‑swap ("ARE YOU READY?" ↔ "LET'S GO!").
-- **Setlist Deck** — swipe left/right on the sign to flip through your saved templates live.
-- **Sheen sweep** — a glossy light streak glides across the text.
-- **Background music** — loop your own audio track behind the sign (pauses with the app).
-
-**Save & share**
-- One‑tap **templates** (Stadium, Neon Night, Pride, LED Board, Birthday, 红包雨, Disco,
-  Super Star, Vertical, Chrome, On Fire, Galaxy…), save your own, and **export/import a share
-  code** to swap with friends.
-
-**Built for real life**
-- Keep‑screen‑on, immersive full‑screen, **brightness boost**, **Showtime Lock**.
-- Photosensitivity‑safe flashing (soft pulse, capped well under 3 Hz, off by default).
-- **100% offline** — no network, no accounts, no analytics. Your sign is saved locally.
-
-## 🌍 Languages
-
-UI in **English · 简体中文 · Bahasa Melayu**, switchable in‑app.
-
-## 📦 Requirements
-
-- Android **7.0 (API 24)** or newer.
-- Android Studio (latest) with **JDK 17+** and the **Android SDK** (compileSdk 37).
-
-## 🛠 Build & run
+You need **JDK 17 or newer** and the **Android SDK**. The app runs on **Android 7.0 (API 24)** and up.
 
 ```bash
-./gradlew :app:assembleDebug     # build the debug APK
-./gradlew :app:installDebug      # install on a connected device / emulator
+./gradlew :app:installDebug        # build and install on a connected phone
+./gradlew :app:testDebugUnitTest   # run the unit tests
 ```
-On Windows use `gradlew.bat`. Or just **File ▸ Open** in Android Studio and press **Run**.
 
-## ⚙️ Under the hood
+On Windows, use `gradlew.bat`. You can also open the folder in Android Studio and press **Run**.
 
-100% **Kotlin + Jetpack Compose + Material 3**, single activity, **no third‑party deps**.
-The styled text is **baked once** into a software `Bitmap` (so neon glow + the LED dot
-conversion work even on API 24–27) and blitted every frame from a single, frame‑rate‑
-independent `withFrameNanos` loop whose animation state is read only in the draw phase —
-buttery scrolling with no per‑frame recomposition.
+<details>
+<summary><b>For developers</b></summary>
 
-## 🗺 Roadmap
+<br>
 
-Neon vector doodles · marquee separators · save‑to‑GIF · per‑letter colour · widgets.
+Kotlin 2.5, Jetpack Compose and Material 3, in a single activity with no third-party libraries.
+
+| Where | What |
+|---|---|
+| `SignConfig.kt` | Everything that describes a sign, in one data class |
+| `Presets.kt` | The built-in looks. Add a `Preset` here and it appears in the gallery |
+| `SignRenderer.kt` | Draws the text once into a bitmap: fill, glow, outline, 3D, LED |
+| `SignBackground.kt`, `ParticleField.kt` | Backgrounds and effects |
+| `SignDisplay.kt` | Moves the finished text each frame, without recomposing |
+| `CheerScrollApp.kt` | Preview, full screen, lock and countdown |
+| `StartTab.kt`, `EditorTabs.kt` | The editor |
+
+</details>
+
+## Ideas for later
+
+Save as GIF · home screen widget · drawn neon shapes
 
 ---
 
 <div align="center">
 
-Made with ⚡ by **DKLY** · [www.dkly.net](https://www.dkly.net)
+Made by **DKLY** · [www.dkly.net](https://www.dkly.net)
+
+[Privacy policy](app/src/main/res/raw/privacy.md) · [Terms of use](app/src/main/res/raw/terms.md) · [Disclaimer](app/src/main/res/raw/disclaimer.md)
+
+<sub>Icons from [Material Symbols](https://fonts.google.com/icons), Apache License 2.0</sub>
 
 </div>

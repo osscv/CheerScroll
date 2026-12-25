@@ -1,130 +1,94 @@
 <div align="center">
 
-# ✨ CheerScroll ✨
+# CheerScroll
 
-### Telefon anda ialah papan tanda. Angkatkannya. 🔥
+**Jadikan telefon anda papan tanda LED yang bercahaya.**
+Untuk konsert, perlawanan, jemputan lapangan terbang, lamaran dan hari jadi.
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **Bahasa Melayu**
 
-*Jadikan mana-mana telefon atau tablet sepanduk LED bercahaya — untuk konsert, stadium,
-pintu ketibaan lapangan terbang, lamaran, hari jadi, 春节, atau sekadar suka-suka.*
-
-Aplikasi oleh **DKLY** — [www.dkly.net](https://www.dkly.net)
+![Papan tanda CheerScroll](docs/banner.jpg)
 
 </div>
 
----
+## Cara guna
 
-<div align="center">
+1. **Taip** mesej anda.
+2. **Ketik rupa** yang anda suka.
+3. Tekan **Papar** dan angkat telefon anda.
 
-| Matriks LED | Serlah nama | Sepanduk menegak |
-|:---:|:---:|:---:|
-| ![LED](docs/screenshot-led.png) | ![Serlah](docs/screenshot-highlight.png) | ![Menegak](docs/screenshot-vertical.png) |
-| LED pelangi + kitar warna | "Kai Hui" menyerlah & berhenti | Potret + 🧧 hujan sampul |
+Ketik papan tanda untuk menyuntingnya semula. Di tempat sesak, tekan butang **kunci**: hanya tekan lama boleh membukanya.
 
-| Emblem 3D | Krom | Api + ekor |
-|:---:|:---:|:---:|
-| ![3D](docs/screenshot-3d.png) | ![Krom](docs/screenshot-chrome.png) | ![Api](docs/screenshot-fire.png) |
+![Penyunting: tab Mula, Gaya dan Kesan](docs/editor.png)
 
-| Teks gelembung beragam | Hujan sampul merah |
-|:---:|:---:|
-| ![Beragam](docs/screenshot-fancy.png) | ![Seronok](docs/screenshot-fun.png) |
+## 66 rupa sedia ada
 
-![Penatal neon](docs/screenshot-sign.png)
+Semua rupa boleh dipakai dengan mesej anda sendiri. Tak pasti? Tekan **Kejutkan saya**.
 
-</div>
+![Contoh rupa](docs/looks.jpg)
 
----
+## Ciri-ciri
 
-## 💡 Apa yang ia buat
+| | |
+|---|---|
+| **Teks** | 6 fon serta fail `.ttf` / `.otf` anda sendiri, semua bahasa, emoji, berbilang baris, teks bertindan, satu perkataan diserlahkan |
+| **Isian** | Pejal, kecerunan, pelangi, huruf, tiub neon, gula-gula, emas, krom, ais, hologram, api |
+| **Kemasan** | Sinar, garis luar, 3D, beralun, titik LED, kilauan, kitar warna, bernafas, cermin |
+| **Latar** | Pejal, kecerunan, bintang, aurora, sinaran, jalur, titik, grid retro, denyut, pelangi, disko |
+| **Kesan** | Hujan emoji, emoji naik, konfeti, kilauan, hati, kelopak, buih, salji, bunga api |
+| **Gerakan** | Pegun, menatal ke empat arah, atau melantun |
+| **Persembahan** | Kira detik dengan konfeti, ikut rentak, goncang untuk konfeti, dua mesej bergilir, muzik latar |
+| **Berkumpulan** | Bahagikan satu mesej kepada hingga 6 telefon sebaris |
+| **Disimpan** | Leret pada skrin penuh untuk bertukar, atau biar bertukar sendiri |
+| **Berkongsi** | Hantar gambar, atau kod yang membuka papan tanda yang sama di telefon rakan |
 
-Taip mesej anda, pilih rupa, dan **angkat telefon anda**. Ketik sekali untuk menyembunyikan
-kawalan — kini ia papan tanda bercahaya yang tulen. Ketik **🔒 Kunci** semasa persembahan
-supaya orang ramai yang berasak tidak boleh merosakkannya (tekan lama untuk buka kunci).
+Penyunting sentiasa menunjukkan pratonton langsung, dan **Buat asal** boleh berundur hingga 50 langkah.
 
-## 🎨 Sesuaikan ikut citarasa
+**Peribadi:** tiada akaun, tiada iklan, tiada penjejakan, dan aplikasi tidak pernah meminta akses internet.
+**Selesa di mata:** kelipan ialah denyut perlahan, bukan strob, dan dimatikan secara lalai.
 
-**Teks & fon**
-- Teks besar dimuatkan automatik, **6 keluarga fon** + **pustaka fon** — import seberapa banyak
-  fail `.ttf`/`.otf` fon paparan yang anda mahu (Super Woobly, JellyPie, fon berus…) dan tukar
-  dengan satu ketik.
-- Tebal, HURUF BESAR, jarak huruf, penjajaran, berbilang baris.
-- **Serlahkan perkataan** — beri nama atau frasa **warna + sinar tambahan** tersendiri, dan
-  buat ia **berhenti di tengah** semasa menatal. (Ya: *"Happy Birthday, **Kai Hui**!"* 🎂)
-- Teks **menegak / bertindan** untuk lencana nama potret, serta **pelekat emoji di sudut**.
-- Tulis dalam **apa-apa bahasa** — Bahasa Melayu, English, 中文, العربية… dan masukkan
-  **apa-apa emoji** terus dari papan kekunci anda.
+## Bina sendiri
 
-**Rupa**
-- Isian: **Pejal / Kecerunan** (menegak/mendatar/pepenjuru) **/ Pelangi / Krom / Api**, **sinar**
-  neon, **garis luar** (pejal atau bertitik).
-- **Emblem 3D**, garis dasar **beralun**, dan gaya **Unicode beragam** (Ⓑⓤⓑⓑⓛⓔ, Ｗｉｄｅ).
-- **Mod matriks titik LED** 🟢, **kitar warna**, **cermin**, dan **denyut bernafas** tanpa sentuh.
-- Latar belakang: pejal, kecerunan, atau beranimasi **Pelangi / Disko / Denyut**.
-
-**Gerakan**
-- **Pegun**, **Tatal** (←/→/**↑/↓**, dengan kelajuan), atau **Lantun**, serta **denyar** lembut.
-- Orientasi **Landskap, Potret, atau Auto** — sepanduk lebar *atau* papan tanda menegak.
-
-**Zarah** 🎉
-- **Hujan emoji** (campur beberapa emoji!), belon **naik**, **konfeti**, **salji**, dan **bunga
-  api** — laras jumlah + kelajuan, letak **di depan / di belakang / kedua-dua**, tambah **ekor
-  komet** bercahaya, dan alirkan ke **apa-apa arah**: bawah, atas, sisi, **letup keluar**,
-  **kumpul ke dalam**, **campur**, atau **🌀 pusar**.
-- 🧧 hujan sampul merah, ✨ kilauan, ❤️ jantung… apa sahaja yang anda taip.
-
-**Orang ramai & persembahan** 🏟️
-- **Sepanduk Kumpulan** — taip satu slogan, set setiap telefon kepada "panel X daripada N", dan
-  rakan-rakan dalam satu barisan mengeja keseluruhannya merentasi skrin mereka.
-- **Ketik-Ikut-Rentak** — ketik papan tanda mengikut muzik dan ia berdenyut pada BPM.
-- **Panggil & Sahut** — dua mesej bertukar automatik ("ARE YOU READY?" ↔ "LET'S GO!").
-- **Dek Senarai Lagu** — leret kiri/kanan pada papan tanda untuk menukar templat tersimpan secara langsung.
-- **Sapuan kilau** — satu jalur cahaya berkilat meluncur merentasi teks.
-- **Muzik latar** — ulang trek audio anda sendiri di belakang papan tanda (jeda bersama apl).
-
-**Simpan & kongsi**
-- **Templat** satu ketik (Stadium, Neon Night, Pride, LED Board, Birthday, 红包雨, Disco, Super
-  Star, Vertical, Chrome, On Fire, Galaxy…), simpan gaya sendiri, dan **eksport/import kod kongsi**
-  untuk bertukar dengan rakan.
-
-**Dibina untuk kehidupan sebenar**
-- Skrin sentiasa hidup, skrin penuh imersif, **tingkatkan kecerahan**, **Kunci Persembahan**.
-- Denyar selamat untuk fotosensitiviti (denyutan lembut, jauh di bawah 3 Hz, dimatikan secara lalai).
-- **100% luar talian** — tiada rangkaian, tiada akaun, tiada analitik. Papan tanda anda disimpan setempat.
-
-## 🌍 Bahasa
-
-Antara muka dalam **English · 简体中文 · Bahasa Melayu**, boleh ditukar dalam aplikasi.
-
-## 📦 Keperluan
-
-- Android **7.0 (API 24)** atau lebih baharu.
-- Android Studio (terkini) dengan **JDK 17+** dan **Android SDK** (compileSdk 37).
-
-## 🛠 Bina & jalankan
+Anda perlukan **JDK 17 atau lebih baharu** dan **Android SDK**. Aplikasi ini berjalan pada **Android 7.0 (API 24)** ke atas.
 
 ```bash
-./gradlew :app:assembleDebug     # bina APK debug
-./gradlew :app:installDebug      # pasang pada peranti / emulator yang disambung
+./gradlew :app:installDebug        # bina dan pasang pada telefon yang disambung
+./gradlew :app:testDebugUnitTest   # jalankan ujian unit
 ```
-Pada Windows gunakan `gradlew.bat`. Atau **File ▸ Open** dalam Android Studio dan tekan **Run**.
 
-## ⚙️ Di sebalik tabir
+Di Windows, guna `gradlew.bat`. Anda juga boleh membuka folder ini dalam Android Studio dan tekan **Run**.
 
-100% **Kotlin + Jetpack Compose + Material 3**, satu activity, **tiada kebergantungan pihak
-ketiga**. Teks bergaya **dibakar sekali** ke dalam `Bitmap` perisian (supaya sinar neon dan
-penukaran titik LED berfungsi walaupun pada API 24–27) dan dilukis setiap bingkai oleh satu
-gelung `withFrameNanos` bebas kadar bingkai yang keadaan animasinya dibaca hanya dalam fasa
-lukisan — penatalan lancar tanpa gubahan semula setiap bingkai.
+<details>
+<summary><b>Untuk pembangun</b></summary>
 
-## 🗺 Peta jalan
+<br>
 
-Coretan vektor neon · pemisah marquee · simpan ke GIF · warna per-huruf · widget.
+Kotlin 2.5, Jetpack Compose dan Material 3, satu aktiviti, tanpa pustaka pihak ketiga.
+
+| Di mana | Apa |
+|---|---|
+| `SignConfig.kt` | Semua yang menerangkan papan tanda, dalam satu kelas data |
+| `Presets.kt` | Rupa terbina dalam. Tambah satu `Preset` di sini dan ia muncul dalam galeri |
+| `SignRenderer.kt` | Melukis teks sekali ke dalam peta bit: isian, sinar, garis luar, 3D, LED |
+| `SignBackground.kt`, `ParticleField.kt` | Latar dan kesan |
+| `SignDisplay.kt` | Menggerakkan teks siap pada setiap bingkai, tanpa gubah semula |
+| `CheerScrollApp.kt` | Pratonton, skrin penuh, kunci dan kira detik |
+| `StartTab.kt`, `EditorTabs.kt` | Penyunting |
+
+</details>
+
+## Idea akan datang
+
+Simpan sebagai GIF · widget skrin utama · bentuk neon lukisan
 
 ---
 
 <div align="center">
 
-Dibuat dengan ⚡ oleh **DKLY** · [www.dkly.net](https://www.dkly.net)
+Dibuat oleh **DKLY** · [www.dkly.net](https://www.dkly.net)
+
+[Dasar privasi](app/src/main/res/raw-ms/privacy.md) · [Terma penggunaan](app/src/main/res/raw-ms/terms.md) · [Penafian](app/src/main/res/raw-ms/disclaimer.md)
+
+<sub>Ikon daripada [Material Symbols](https://fonts.google.com/icons), Apache License 2.0</sub>
 
 </div>

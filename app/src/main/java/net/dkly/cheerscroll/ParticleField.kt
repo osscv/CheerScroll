@@ -2,7 +2,6 @@ package net.dkly.cheerscroll
 
 import android.graphics.Canvas
 import android.graphics.Paint
-import java.text.BreakIterator
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -12,25 +11,11 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** Split a string into individual emoji/grapheme clusters (handles multi-codepoint emoji). */
-fun splitEmojis(spec: String): List<String> {
-    if (spec.isEmpty()) return emptyList()
-    val it = BreakIterator.getCharacterInstance()
-    it.setText(spec)
-    val out = ArrayList<String>()
-    var start = it.first()
-    var end = it.next()
-    while (end != BreakIterator.DONE) {
-        val cluster = spec.substring(start, end).trim()
-        if (cluster.isNotEmpty()) out.add(cluster)
-        start = end
-        end = it.next()
-    }
-    return out
-}
+fun splitEmojis(spec: String): List<String> = graphemes(spec).map { it.trim() }.filter { it.isNotEmpty() }
 
 /**
- * A lightweight particle overlay: emoji rain/rising, confetti, drifting snow, or bursting
- * fireworks — flowing in any direction (down/up/sideways), exploding out, imploding in, a
+ * A lightweight particle overlay: emoji rain/rising, confetti, sparkles, hearts, petals, bubbles,
+ * drifting snow, or bursting fireworks — flowing in any direction (down/up/sideways), exploding out, imploding in, a
  * random mix, or swirling around the centre. Parallel primitive arrays + one reused [Paint]
  * keep per-frame allocation at zero.
  */
@@ -47,7 +32,11 @@ class ParticleField(
     private val rng = java.util.Random(7)
     private val emojis = splitEmojis(emojiSpec).ifEmpty { listOf("🎉") }
     private val speedMul = 0.35f + 2.15f * speed.coerceIn(0f, 1f)
-    private val fallsByDefault = effect != SignEffect.EMOJI_FLOAT
+    private val fallsByDefault = when (effect) {
+        SignEffect.EMOJI_FLOAT, SignEffect.HEARTS, SignEffect.BUBBLES, SignEffect.SPARKLES -> false
+        else -> true
+    }
+    private val drifts = effect == SignEffect.SNOW || effect == SignEffect.PETALS || effect == SignEffect.BUBBLES
     private val cx = width / 2f
     private val cy = height / 2f
 
@@ -74,6 +63,18 @@ class ParticleField(
         0xFFFF1744.toInt(), 0xFFFFEA00.toInt(), 0xFF00E676.toInt(), 0xFF00B0FF.toInt(),
         0xFFD500F9.toInt(), 0xFFFF9100.toInt(), 0xFF1DE9B6.toInt(), 0xFFFF4081.toInt(),
     )
+    private val pinks = intArrayOf(
+        0xFFFF1744.toInt(), 0xFFFF4081.toInt(), 0xFFFF80AB.toInt(), 0xFFF50057.toInt(), 0xFFFFC1D9.toInt(),
+    )
+    private val petals = intArrayOf(0xFFFFD6E5.toInt(), 0xFFFFB3CC.toInt(), 0xFFFFE9F0.toInt(), 0xFFF8A5C2.toInt())
+    private val sparks = intArrayOf(0xFFFFFFFF.toInt(), 0xFFFFF3C4.toInt(), 0xFFFFE082.toInt(), 0xFFE1F5FE.toInt())
+    private val shape: android.graphics.Path? = when (effect) {
+        SignEffect.HEARTS -> heartPath()
+        SignEffect.PETALS -> petalPath()
+        SignEffect.SPARKLES -> sparklePath()
+        else -> null
+    }
+
     private val snowMin = height * 0.006f
     private val snowMax = height * 0.024f
 
@@ -93,18 +94,32 @@ class ParticleField(
 
     private fun magnitude() = when (effect) {
         SignEffect.SNOW -> height * rand(0.05f, 0.16f)
+        SignEffect.SPARKLES -> height * rand(0.02f, 0.08f)
+        SignEffect.PETALS, SignEffect.BUBBLES -> height * rand(0.08f, 0.22f)
         else -> height * rand(0.10f, 0.40f)
     }
 
     private fun setLook(i: Int) {
         emojiIdx[i] = rng.nextInt(emojis.size)
-        color[i] = palette[rng.nextInt(palette.size)]
-        rot[i] = rng.nextFloat() * 360f
-        vrot[i] = (rng.nextFloat() - 0.5f) * 260f
+        val colors = when (effect) {
+            SignEffect.HEARTS -> pinks
+            SignEffect.PETALS -> petals
+            SignEffect.SPARKLES -> sparks
+            else -> palette
+        }
+        color[i] = colors[rng.nextInt(colors.size)]
+        // Hearts and sparkles stay upright; everything else tumbles.
+        val upright = effect == SignEffect.HEARTS || effect == SignEffect.SPARKLES
+        rot[i] = if (upright) (rng.nextFloat() - 0.5f) * 40f else rng.nextFloat() * 360f
+        vrot[i] = if (upright) 0f else (rng.nextFloat() - 0.5f) * 260f
         age[i] = rng.nextFloat() * 6f
         size[i] = when (effect) {
             SignEffect.CONFETTI -> rand(height * 0.012f, height * 0.03f)
             SignEffect.SNOW -> rand(snowMin, snowMax)
+            SignEffect.HEARTS -> rand(height * 0.02f, height * 0.05f)
+            SignEffect.PETALS -> rand(height * 0.015f, height * 0.032f)
+            SignEffect.SPARKLES -> rand(height * 0.012f, height * 0.045f)
+            SignEffect.BUBBLES -> rand(height * 0.015f, height * 0.06f)
             else -> rand(height * 0.05f, height * 0.11f)
         }
     }
@@ -227,7 +242,7 @@ class ParticleField(
                     if (offscreen(i)) spawn(i, initial = false)
                 }
                 else -> {
-                    val sway = if (effect == SignEffect.SNOW) sin(age[i] * 1.5f) * width * 0.02f else 0f
+                    val sway = if (drifts) sin(age[i] * 1.5f) * width * 0.02f else 0f
                     x[i] += (vx[i] + sway) * speedMul * dt
                     y[i] += vy[i] * speedMul * dt
                     if (offscreen(i)) spawn(i, initial = false)
@@ -282,8 +297,38 @@ class ParticleField(
                     canvas.drawCircle(x[i], y[i], size[i], paint)
                 }
             }
-            else -> {
+            SignEffect.HEARTS, SignEffect.PETALS, SignEffect.SPARKLES -> {
                 paint.style = Paint.Style.FILL
+                for (i in lo until hi) {
+                    // Sparkles twinkle: each breathes in size and brightness on its own slow phase.
+                    val twinkle = if (effect == SignEffect.SPARKLES) (sin(age[i] * 2.4f) + 1f) / 2f else 1f
+                    val scale = size[i] * lerp(0.35f, 1f, twinkle)
+                    paint.color = withAlpha(color[i], lerp(0.25f, 0.95f, twinkle))
+                    canvas.save()
+                    canvas.translate(x[i], y[i])
+                    canvas.rotate(rot[i])
+                    canvas.scale(scale, scale)
+                    shape?.let { canvas.drawPath(it, paint) }
+                    canvas.restore()
+                }
+            }
+            SignEffect.BUBBLES -> {
+                for (i in lo until hi) {
+                    paint.style = Paint.Style.FILL
+                    paint.color = 0x24FFFFFF
+                    canvas.drawCircle(x[i], y[i], size[i], paint)
+                    paint.color = 0xCCFFFFFF.toInt()
+                    canvas.drawCircle(x[i] - size[i] * 0.38f, y[i] - size[i] * 0.4f, size[i] * 0.16f, paint)
+                    paint.style = Paint.Style.STROKE
+                    paint.strokeWidth = max(size[i] * 0.07f, 1.5f)
+                    paint.color = withAlpha(color[i], 0.8f)
+                    canvas.drawCircle(x[i], y[i], size[i], paint)
+                }
+            }
+            SignEffect.NONE -> {}
+            SignEffect.EMOJI_RAIN, SignEffect.EMOJI_FLOAT -> {
+                paint.style = Paint.Style.FILL
+                paint.color = 0xFFFFFFFF.toInt()   // a trail's faint tint would otherwise wash the emoji out
                 paint.textAlign = Paint.Align.CENTER
                 for (i in lo until hi) {
                     paint.textSize = size[i]
@@ -296,4 +341,31 @@ class ParticleField(
 
     private fun withAlpha(argb: Int, a: Float): Int =
         (argb and 0x00FFFFFF) or ((a.coerceIn(0f, 1f) * 255f).toInt() shl 24)
+}
+
+// Unit shapes (radius about 1, centred on the origin), scaled per particle.
+
+private fun heartPath() = android.graphics.Path().apply {
+    moveTo(0f, 0.95f)
+    cubicTo(-1.5f, -0.05f, -0.85f, -1.15f, 0f, -0.42f)
+    cubicTo(0.85f, -1.15f, 1.5f, -0.05f, 0f, 0.95f)
+    close()
+}
+
+private fun petalPath() = android.graphics.Path().apply {
+    moveTo(0f, 1.1f)
+    cubicTo(-1.1f, 0.3f, -0.7f, -0.9f, -0.18f, -1f)
+    lineTo(0f, -0.72f)
+    lineTo(0.18f, -1f)
+    cubicTo(0.7f, -0.9f, 1.1f, 0.3f, 0f, 1.1f)
+    close()
+}
+
+private fun sparklePath() = android.graphics.Path().apply {
+    moveTo(0f, -1f)
+    quadTo(0.1f, -0.1f, 1f, 0f)
+    quadTo(0.1f, 0.1f, 0f, 1f)
+    quadTo(-0.1f, 0.1f, -1f, 0f)
+    quadTo(-0.1f, -0.1f, 0f, -1f)
+    close()
 }
